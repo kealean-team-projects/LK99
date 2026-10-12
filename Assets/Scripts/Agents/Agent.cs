@@ -10,12 +10,10 @@ namespace Agents
 
         private IAgentMover _mover;
         public float Input { get; protected set; }
-        protected StateMachine StateMachine { get; private set; }
 
         private void Awake()
         {
             _mover = GetComponentInChildren<AgentMover>();
-            StateMachine = new StateMachine();
             AfterAwake();
         }
 
