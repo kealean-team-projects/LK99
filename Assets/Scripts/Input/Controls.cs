@@ -129,7 +129,7 @@ namespace Scripts.Input
                 {
                     ""name"": ""WASD"",
                     ""id"": ""00ca640b-d935-4593-8157-c05846ea39b3"",
-                    ""path"": ""Dpad"",
+                    ""path"": ""1DAxis"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -138,7 +138,7 @@ namespace Scripts.Input
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""left"",
+                    ""name"": ""Negative"",
                     ""id"": ""d2581a9b-1d11-4566-b27d-b92aff5fabbc"",
                     ""path"": ""<Keyboard>/a"",
                     ""interactions"": """",
@@ -149,7 +149,7 @@ namespace Scripts.Input
                     ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": ""right"",
+                    ""name"": ""Positive"",
                     ""id"": ""fcfe95b8-67b9-4526-84b5-5d0bc98d6400"",
                     ""path"": ""<Keyboard>/d"",
                     ""interactions"": """",
@@ -222,7 +222,7 @@ namespace Scripts.Input
                 {
                     ""name"": ""WASD"",
                     ""id"": ""09707fcd-9fc9-4b04-b3c0-733bed82a24b"",
-                    ""path"": ""Dpad"",
+                    ""path"": ""1DAxis"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -231,7 +231,7 @@ namespace Scripts.Input
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""left"",
+                    ""name"": ""Negative"",
                     ""id"": ""85be97da-7add-4137-b02a-adbb85dd1600"",
                     ""path"": ""<Keyboard>/leftArrow"",
                     ""interactions"": """",
@@ -242,7 +242,7 @@ namespace Scripts.Input
                     ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": ""right"",
+                    ""name"": ""Positive"",
                     ""id"": ""80b4e369-2120-40e4-80fc-b69c5724fb1c"",
                     ""path"": ""<Keyboard>/rightArrow"",
                     ""interactions"": """",
