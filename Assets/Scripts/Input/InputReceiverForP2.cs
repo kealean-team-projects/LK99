@@ -1,5 +1,4 @@
-﻿using System;
-using Scripts.Input;
+﻿using Scripts.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +7,6 @@ namespace Input
     public class InputReceiverForP2 : MonoBehaviour, Controls.IPlayer1Actions, IInputReceiverForP2
     {
         private Controls _controls;
-        public float MoveDirP2 { get; private set; }
 
         private void Awake()
         {
@@ -23,7 +21,9 @@ namespace Input
             _controls.Dispose();
             _controls = null;
         }
-        
+
+        public float MoveDirP2 { get; private set; }
+
         public void OnMove(InputAction.CallbackContext context)
         {
             MoveDirP2 = context.ReadValue<float>();
@@ -31,12 +31,10 @@ namespace Input
 
         public void OnInteract(InputAction.CallbackContext context)
         {
-            
         }
 
         public void OnJump(InputAction.CallbackContext context)
         {
-            
         }
     }
 }

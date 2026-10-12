@@ -1,5 +1,5 @@
-﻿using System;
-using Agents.Components;
+﻿using Agents.Components;
+using FSM;
 using UnityEngine;
 
 namespace Agents
@@ -7,23 +7,29 @@ namespace Agents
     public abstract class Agent : MonoBehaviour
     {
         [SerializeField] private float speed;
-        
+
         private IAgentMover _mover;
-        protected float Input { get; set; }
-        
+        public float Input { get; protected set; }
+        protected StateMachine StateMachine { get; private set; }
+
         private void Awake()
         {
             _mover = GetComponentInChildren<AgentMover>();
+            StateMachine = new StateMachine();
             AfterAwake();
         }
 
-        protected virtual void AfterAwake() { }
-
-        protected virtual void Update() { }
+        protected virtual void Update()
+        {
+        }
 
         private void FixedUpdate()
         {
-            _mover.SetMove(Input *  speed);
+            _mover.SetMove(Input * speed);
+        }
+
+        protected virtual void AfterAwake()
+        {
         }
     }
 }

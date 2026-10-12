@@ -5,6 +5,7 @@ namespace Agents.Components
     public class AgentMover : MonoBehaviour, IAgentMover
     {
         private Rigidbody2D _rb;
+
         private void Awake()
         {
             _rb = transform.root.GetComponent<Rigidbody2D>();
