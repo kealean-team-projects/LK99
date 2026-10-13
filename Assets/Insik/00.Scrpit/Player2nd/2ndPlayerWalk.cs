@@ -1,7 +1,7 @@
 ﻿using Agents;
 using FSM;
 
-public class _2ndPlayerWalkState : Player2ndState
+public class _2ndPlayerWalkState : State
 {
     public _2ndPlayerWalkState(Agent agent, StateMachine stateMachine) : base(agent, stateMachine)
     {
@@ -12,12 +12,12 @@ public class _2ndPlayerWalkState : Player2ndState
         base.Enter();
     }
 
-    public override void StateUpdate()
+    public override void Tick()
     {
-        base.StateUpdate();
-        if(m_agent.Input == 0)
+        base.Tick();
+        if(_agent.Input == 0)
         {
-            m_stateMachine.ChangeState((int)Player2ndStateType.Idle);
+           _stateMachine.ChangeState((int)Player2ndStateType.Idle);
         }
     }
 

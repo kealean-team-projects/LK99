@@ -1,6 +1,7 @@
 ﻿using Agents;
 using FSM;
 
+
 public abstract class Player2ndState
 {
     protected Agent m_agent;

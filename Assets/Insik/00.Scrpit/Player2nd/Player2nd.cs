@@ -2,6 +2,7 @@ using FSM;
 using Input;
 using Agents;
 
+
 public enum Player2ndStateType 
 { 
     Idle = 0,
@@ -14,18 +15,23 @@ public class Player2nd : Agent
 {
     private IInputReceiverForP2 receiverForP2;
 
-    private StateMachine m_stateMacine;
+    private StateMachine _stateMacine;
 
     protected override void AfterAwake()
     {
         base.AfterAwake();
+        _stateMacine = new StateMachine();
         receiverForP2 = gameObject.AddComponent<InputReceiverForP2>();
-        m_stateMacine = new StateMachine();
-       // m_stateMacine.AddState((int)Player2ndStateType.Idle, new ())
+
+        _stateMacine.AddState((int)Player2ndStateType.Idle, new _2ndIdleState(this, _stateMacine));
+        _stateMacine.AddState((int)Player2ndStateType.Walk, new _2ndPlayerWalkState(this, _stateMacine));
+        _stateMacine.Initialize((int)Player2ndStateType.Idle);
     }
 
     protected override void Update()
     {
         base.Update();
+        Input = receiverForP2.MoveDirP2;
+        _stateMacine.CurState.Tick();
     }
 }
