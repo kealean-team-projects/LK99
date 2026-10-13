@@ -20,7 +20,7 @@ namespace Players.P1.State
         {
             base.Tick();
             if(_agent.Input == 0)
-                _stateMachine.ChangeState((int)Player1State.Idle);
+                _stateMachine.ChangeState((int)P1StateType.Idle);
         }
 
         public override void Exit()

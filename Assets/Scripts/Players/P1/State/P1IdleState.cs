@@ -23,7 +23,7 @@ namespace Players.P1.State
         {
             base.Tick();
             if(_agent.Input != 0)
-                _stateMachine.ChangeState((int)Player1State.Walk);
+                _stateMachine.ChangeState((int)P1StateType.Walk);
         }
     }
 }

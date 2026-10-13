@@ -19,7 +19,7 @@ namespace Players.P2_Insik.State
             base.Tick();
             if(_agent.Input == 0)
             {
-                _stateMachine.ChangeState((int)Player2ndStateType.Idle);
+                _stateMachine.ChangeState((int)P2StateType.Idle);
             }
         }
 
