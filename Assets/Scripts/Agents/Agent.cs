@@ -1,4 +1,5 @@
-﻿using Agents.Components;
+﻿using System;
+using Agents.Components;
 using FSM;
 using UnityEngine;
 
@@ -8,12 +9,12 @@ namespace Agents
     {
         [SerializeField] private float speed;
 
-        private IAgentMover _mover;
+        protected IAgentMover Mover { get; private set; }
         public float Input { get; protected set; }
 
         private void Awake()
         {
-            _mover = GetComponentInChildren<AgentMover>();
+            Mover = GetComponentInChildren<AgentMover>();
             AfterAwake();
         }
 
@@ -23,7 +24,12 @@ namespace Agents
 
         private void FixedUpdate()
         {
-            _mover.SetMove(Input * speed);
+            Mover.SetMove(Input * speed);
+        }
+
+        protected virtual void OnDestroy()
+        {
+            
         }
 
         protected virtual void AfterAwake()

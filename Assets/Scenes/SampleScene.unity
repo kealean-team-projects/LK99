@@ -509,7 +509,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 3
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -534,6 +534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Players.P1.Player1
   speed: 5
+  jumpForce: 10
 --- !u!1 &1249774908
 GameObject:
   m_ObjectHideFlags: 0
@@ -578,6 +579,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e61344ce08fc4e3f9cbbdfe98a5e7580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Agents.Components.AgentMover
+  boxSize: {x: 0.3, y: 0.3}
+  boxPos: {x: 0, y: -1}
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1350635813
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,7 +733,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 3
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -752,6 +758,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Players.P2_Insik.P2
   speed: 5
+  jumpForce: 10
 --- !u!1 &1371342802
 GameObject:
   m_ObjectHideFlags: 0
@@ -840,6 +847,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e61344ce08fc4e3f9cbbdfe98a5e7580, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Agents.Components.AgentMover
+  boxSize: {x: 0.3, y: 0.3}
+  boxPos: {x: 0, y: -1}
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1562161686
 GameObject:
   m_ObjectHideFlags: 0
@@ -851,7 +863,7 @@ GameObject:
   - component: {fileID: 1562161688}
   - component: {fileID: 1562161687}
   - component: {fileID: 1562161689}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}

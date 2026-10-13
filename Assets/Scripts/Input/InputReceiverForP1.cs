@@ -1,4 +1,5 @@
-﻿using Scripts.Input;
+﻿using System;
+using Scripts.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,7 @@ namespace Input
         }
 
         public float MoveDirP1 { get; private set; }
+        public event Action OnJumpKeyPressed;
 
         public void OnMove(InputAction.CallbackContext context)
         {
@@ -35,6 +37,8 @@ namespace Input
 
         public void OnJump(InputAction.CallbackContext context)
         {
+            if(context.performed)
+                OnJumpKeyPressed?.Invoke();
         }
     }
 }
