@@ -344,11 +344,7 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: 4486433259635343366
-    - rid: 4486433259635343366
-      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
-        m_Cache: []
+          rid: -2
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -754,7 +750,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32b58dc4d3b95e34cbc677ed97987aa6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player2nd
+  m_EditorClassIdentifier: Assembly-CSharp::Players.P2_Insik.P2
   speed: 5
 --- !u!1 &1371342802
 GameObject:
