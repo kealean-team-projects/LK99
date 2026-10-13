@@ -1,7 +1,7 @@
 ﻿using Agents;
 using FSM;
 
-namespace Players.P1.State
+namespace Players.P2_Insik.State
 {
     public class IdleState : FSM.State
     {
@@ -14,16 +14,19 @@ namespace Players.P1.State
             base.Enter();
         }
 
-        public override void Exit()
-        {
-            base.Exit();
-        }
-
         public override void Tick()
         {
             base.Tick();
             if(_agent.Input != 0)
-                _stateMachine.ChangeState((int)Player1State.Walk);
+            {
+                _stateMachine.ChangeState((int)Player2ndStateType.Walk);
+            }
+        }
+
+        public override void Exit()
+        {
+            base.Exit();
         }
     }
 }
+

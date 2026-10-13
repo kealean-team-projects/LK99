@@ -1,26 +1,26 @@
 ﻿using Agents;
 using FSM;
-using UnityEngine;
 
-namespace Players.P1.State
+namespace Players.P2_Insik.State
 {
-    public class WalkState : FSM.State
+    public class P2WalkState : FSM.State
     {
-        public WalkState(Agent agent, StateMachine stateMachine) : base(agent, stateMachine)
+        public P2WalkState(Agent agent, StateMachine stateMachine) : base(agent, stateMachine)
         {
         }
 
         public override void Enter()
         {
             base.Enter();
-            Debug.Log("나는 현우를 향해 걷는다.");
         }
 
         public override void Tick()
         {
             base.Tick();
             if(_agent.Input == 0)
-                _stateMachine.ChangeState((int)Player1State.Idle);
+            {
+                _stateMachine.ChangeState((int)Player2ndStateType.Idle);
+            }
         }
 
         public override void Exit()
@@ -29,3 +29,4 @@ namespace Players.P1.State
         }
     }
 }
+

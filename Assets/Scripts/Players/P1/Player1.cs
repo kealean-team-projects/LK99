@@ -23,8 +23,8 @@ namespace Players.P1
             base.AfterAwake();
             _stateMachine = new StateMachine();
             _inputReceiver = gameObject.AddComponent<InputReceiverForP1>();
-            _stateMachine.AddState((int)Player1State.Idle, new IdleState(this, _stateMachine));
-            _stateMachine.AddState((int)Player1State.Walk, new WalkState(this, _stateMachine));
+            _stateMachine.AddState((int)Player1State.Idle, new P1IdleState(this, _stateMachine));
+            _stateMachine.AddState((int)Player1State.Walk, new P1WalkState(this, _stateMachine));
             _stateMachine.Initialize((int)Player1State.Idle);
         }
 
