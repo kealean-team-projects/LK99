@@ -373,6 +373,7 @@ GameObject:
   - component: {fileID: 951392757}
   - component: {fileID: 951392758}
   - component: {fileID: 951392759}
+  - component: {fileID: 951392760}
   m_Layer: 0
   m_Name: Player 1
   m_TagString: Untagged
@@ -535,6 +536,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Players.P1.Player1
   speed: 5
   jumpForce: 10
+--- !u!114 &951392760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951392754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4e9d8797e9215041a87a19d93da4203, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player1Magnet
+  player1Magnet: {fileID: 951392756}
+  player2Magnet: {fileID: 1350635813}
+  distance: 5
+  whatIsPlayer:
+    serializedVersion: 2
+    m_Bits: 8
+  pullstr: 250
 --- !u!1 &1249774908
 GameObject:
   m_ObjectHideFlags: 0
@@ -545,7 +565,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1249774909}
   - component: {fileID: 1249774910}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Mover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -597,7 +617,7 @@ GameObject:
   - component: {fileID: 1350635816}
   - component: {fileID: 1350635817}
   - component: {fileID: 1350635818}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -769,7 +789,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1371342803}
   - component: {fileID: 1371342804}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InputReceiver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
