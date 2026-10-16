@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,15 @@ public class Player1Magnet : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (Keyboard.current.fKey.wasPressedThisFrame)
+        {
+            MagnetOn = !MagnetOn;
+        }
+    }
+    
+
     private void FixedUpdate()
     {
         RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.right, distance,  whatIsPlayer);
@@ -32,7 +42,7 @@ public class Player1Magnet : MonoBehaviour
             Debug.DrawRay(player1Magnet.position, Vector2.right * distance, Color.red);
             magnetPos = (Vector2)player1Magnet.position - (Vector2)player2Magnet.transform.position;
 
-            if (player2Rb != null)
+            if (player2Rb != null && MagnetOn == true)
             {
                 player2Rb.AddForce(magnetPos.normalized * pullstr);
             }
