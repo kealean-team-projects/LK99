@@ -13,7 +13,6 @@ namespace Players.P1.State
         public override void Enter()
         {
             base.Enter();
-            Debug.Log("나는 현우를 향해 걷는다.");
         }
 
         public override void Tick()

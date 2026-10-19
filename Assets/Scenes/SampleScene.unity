@@ -344,7 +344,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 141800051481247750
+    - rid: 141800051481247750
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -374,9 +378,9 @@ GameObject:
   - component: {fileID: 951392758}
   - component: {fileID: 951392759}
   - component: {fileID: 951392760}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player 1
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -548,12 +552,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4e9d8797e9215041a87a19d93da4203, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player1Magnet
-  player1Magnet: {fileID: 951392756}
-  player2Magnet: {fileID: 1350635813}
   distance: 5
   whatIsPlayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 128
   pullstr: 250
 --- !u!1 &1249774908
 GameObject:
@@ -565,7 +567,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1249774909}
   - component: {fileID: 1249774910}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Mover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -617,9 +619,9 @@ GameObject:
   - component: {fileID: 1350635816}
   - component: {fileID: 1350635817}
   - component: {fileID: 1350635818}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Player 2
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -789,7 +791,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1371342803}
   - component: {fileID: 1371342804}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: InputReceiver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -883,7 +885,7 @@ GameObject:
   - component: {fileID: 1562161688}
   - component: {fileID: 1562161687}
   - component: {fileID: 1562161689}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}

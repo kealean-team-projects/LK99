@@ -17,6 +17,7 @@ namespace Players.P1
     {
         private IInputReceiverForP1 _inputReceiver;
         private StateMachine _stateMachine;
+        private IPlayer1Magnet _player1Magnet;
 
         [SerializeField] private float jumpForce;
         
@@ -25,11 +26,17 @@ namespace Players.P1
         {
             base.AfterAwake();
             _stateMachine = new StateMachine();
-            _inputReceiver = gameObject.AddComponent<InputReceiverForP1>();
+            _inputReceiver = gameObject.GetComponentInChildren<InputReceiverForP1>();
+            _player1Magnet = gameObject.GetComponentInChildren<Player1Magnet>();
             _inputReceiver.OnJumpKeyPressed += OnJump;
+            _inputReceiver.OnInteractKeyPressed += OnInteract;
             _stateMachine.AddState((int)P1StateType.Idle, new P1IdleState(this, _stateMachine));
             _stateMachine.AddState((int)P1StateType.Walk, new P1WalkState(this, _stateMachine));
             _stateMachine.Initialize((int)P1StateType.Idle);
+        }
+
+        private void OnInteract() {
+            _player1Magnet.OnInputMagnet();
         }
 
         private void OnJump()
@@ -48,6 +55,7 @@ namespace Players.P1
         {
             base.OnDestroy();
             _inputReceiver.OnJumpKeyPressed -= OnJump;
+            _inputReceiver.OnInteractKeyPressed -= OnInteract;
         }
     }
 }

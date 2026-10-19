@@ -25,14 +25,16 @@ namespace Input
 
         public float MoveDirP1 { get; private set; }
         public event Action OnJumpKeyPressed;
+        public event Action OnInteractKeyPressed;
 
         public void OnMove(InputAction.CallbackContext context)
         {
             MoveDirP1 = context.ReadValue<float>();
         }
 
-        public void OnInteract(InputAction.CallbackContext context)
-        {
+        public void OnInteract(InputAction.CallbackContext context) {
+            if(context.performed)
+                OnInteractKeyPressed?.Invoke();
         }
 
         public void OnJump(InputAction.CallbackContext context)

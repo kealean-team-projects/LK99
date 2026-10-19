@@ -25,7 +25,7 @@ namespace Players.P2_Insik
         {
             base.AfterAwake();
             _stateMachine = new StateMachine();
-            _receiverForP2 = gameObject.AddComponent<InputReceiverForP2>();
+            _receiverForP2 = gameObject.GetComponentInChildren<InputReceiverForP2>();
             
             _receiverForP2.OnJumpKeyPressed += OnJump;
 
