@@ -2910,7 +2910,7 @@ MonoBehaviour:
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 128
-  pullstr: 250
+  pullstr: 1000
 --- !u!1 &1249774908
 GameObject:
   m_ObjectHideFlags: 0
@@ -2976,7 +2976,7 @@ GameObject:
   - component: {fileID: 1350635819}
   m_Layer: 7
   m_Name: Player 2
-  m_TagString: Player
+  m_TagString: Player2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3152,7 +3152,7 @@ MonoBehaviour:
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 64
-  pushStr: 250
+  pushStr: 1000
 --- !u!1 &1371342802
 GameObject:
   m_ObjectHideFlags: 0

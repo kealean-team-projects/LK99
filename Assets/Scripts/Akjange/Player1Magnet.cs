@@ -11,8 +11,11 @@ namespace Akjange {
         private Vector2 _magnetPos;
         private Rigidbody2D _player2Rb;
 
+        public bool CanMag { get; set; }
+        
         private void Awake()
         {
+            CanMag = true;
             _player1Magnet = transform.root;
         }
 
@@ -23,6 +26,7 @@ namespace Akjange {
 
         private void FixedUpdate()
         {
+            if(!CanMag)  return;
             if (!_magnetOn) return;
 
             var hit = Physics2D.OverlapCircle(transform.position, distance, whatIsPlayer);

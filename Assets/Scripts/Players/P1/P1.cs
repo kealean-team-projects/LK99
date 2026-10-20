@@ -1,4 +1,5 @@
-﻿using Agents;
+﻿using System;
+using Agents;
 using Akjange;
 using FSM;
 using Input;
@@ -43,6 +44,16 @@ namespace Players.P1
         private void OnJump()
         {
             Mover.SetJump(jumpForce);
+        }
+
+        private void OnCollisionEnter2D(Collision2D other) {
+            if(!other.gameObject.CompareTag("Player2")) return;
+            _player1Magnet.CanMag = false;
+        }
+
+        private void OnCollisionExit2D(Collision2D other) {
+            if(!other.gameObject.CompareTag("Player2")) return;
+            _player1Magnet.CanMag = true;
         }
 
         protected override void Update()
