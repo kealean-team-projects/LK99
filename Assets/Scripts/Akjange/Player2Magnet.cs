@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace Akjange {
-    public class Player1PushMagnet : MonoBehaviour {
+    public class Player2Magnet : MonoBehaviour, IPlayer2Magnet {
         private Transform _player1Magnet;
         [SerializeField] private float distance;
         [SerializeField] private LayerMask whatIsPlayer;

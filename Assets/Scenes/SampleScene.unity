@@ -2731,7 +2731,6 @@ GameObject:
   - component: {fileID: 951392758}
   - component: {fileID: 951392759}
   - component: {fileID: 951392760}
-  - component: {fileID: 951392761}
   m_Layer: 6
   m_Name: Player 1
   m_TagString: Player
@@ -2911,24 +2910,7 @@ MonoBehaviour:
   whatIsPlayer:
     serializedVersion: 2
     m_Bits: 128
-  pullstr: 5
---- !u!114 &951392761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 951392754}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f11a3113d8a27541bc761e4e92cc6b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player1PushMagent
-  distance: 5
-  whatIsPlayer:
-    serializedVersion: 2
-    m_Bits: 128
-  pushstr: 5
+  pullstr: 250
 --- !u!1 &1249774908
 GameObject:
   m_ObjectHideFlags: 0
@@ -2991,6 +2973,7 @@ GameObject:
   - component: {fileID: 1350635816}
   - component: {fileID: 1350635817}
   - component: {fileID: 1350635818}
+  - component: {fileID: 1350635819}
   m_Layer: 7
   m_Name: Player 2
   m_TagString: Player
@@ -3153,6 +3136,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Players.P2_Insik.P2
   speed: 5
   jumpForce: 10
+--- !u!114 &1350635819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350635813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f11a3113d8a27541bc761e4e92cc6b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Akjange.Player2Magnet
+  distance: 5
+  whatIsPlayer:
+    serializedVersion: 2
+    m_Bits: 64
+  pushStr: 250
 --- !u!1 &1371342802
 GameObject:
   m_ObjectHideFlags: 0
