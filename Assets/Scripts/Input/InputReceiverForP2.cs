@@ -23,6 +23,7 @@ namespace Input
             _controls = null;
         }
         public event Action OnJumpKeyPressed;
+        public event Action OnInteractKeyPressed;
 
         public float MoveDirP2 { get; private set; }
 
@@ -33,6 +34,8 @@ namespace Input
 
         public void OnInteract(InputAction.CallbackContext context)
         {
+            if(context.performed)
+                OnInteractKeyPressed?.Invoke();
         }
 
         public void OnJump(InputAction.CallbackContext context)

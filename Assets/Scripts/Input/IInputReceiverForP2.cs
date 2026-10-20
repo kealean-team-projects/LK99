@@ -6,5 +6,6 @@ namespace Input
     {
         float MoveDirP2 { get; }
         event Action OnJumpKeyPressed;
+        event Action OnInteractKeyPressed;
     }
 }

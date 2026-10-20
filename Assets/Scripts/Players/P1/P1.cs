@@ -1,4 +1,5 @@
 ﻿using Agents;
+using Akjange;
 using FSM;
 using Input;
 using Players.P1.State;
@@ -27,7 +28,7 @@ namespace Players.P1
             base.AfterAwake();
             _stateMachine = new StateMachine();
             _inputReceiver = gameObject.GetComponentInChildren<InputReceiverForP1>();
-            _player1Magnet = gameObject.GetComponentInChildren<Player1Magnet>();
+            _player1Magnet = gameObject.GetComponent<Player1Magnet>();
             _inputReceiver.OnJumpKeyPressed += OnJump;
             _inputReceiver.OnInteractKeyPressed += OnInteract;
             _stateMachine.AddState((int)P1StateType.Idle, new P1IdleState(this, _stateMachine));

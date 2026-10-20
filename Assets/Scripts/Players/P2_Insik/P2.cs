@@ -1,4 +1,5 @@
 using Agents;
+using Akjange;
 using FSM;
 using Input;
 using Players.P2_Insik.State;
@@ -18,6 +19,7 @@ namespace Players.P2_Insik
     {
         private IInputReceiverForP2 _receiverForP2;
         private StateMachine _stateMachine;
+        private IPlayer2Magnet _player2Magnet;
         
         [SerializeField] private float jumpForce;
 
@@ -26,12 +28,16 @@ namespace Players.P2_Insik
             base.AfterAwake();
             _stateMachine = new StateMachine();
             _receiverForP2 = gameObject.GetComponentInChildren<InputReceiverForP2>();
-            
+            _player2Magnet = gameObject.GetComponent<Player2Magnet>();
             _receiverForP2.OnJumpKeyPressed += OnJump;
-
+            _receiverForP2.OnInteractKeyPressed += OnInteract;
             _stateMachine.AddState((int)P2StateType.Idle, new IdleState(this, _stateMachine));
             _stateMachine.AddState((int)P2StateType.Walk, new P2WalkState(this, _stateMachine));
             _stateMachine.Initialize((int)P2StateType.Idle);
+        }
+
+        private void OnInteract() {
+            _player2Magnet.OnInputMagnet();
         }
 
         private void OnJump()
@@ -50,6 +56,7 @@ namespace Players.P2_Insik
         {
             base.OnDestroy();
             _receiverForP2.OnJumpKeyPressed -= OnJump;
+            _receiverForP2.OnInteractKeyPressed -= OnInteract;
         }
     }
 }
