@@ -1,48 +1,50 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class Player1PushMagnet : MonoBehaviour, IPlayer1Magnet {
-    private Transform _player1Magnet;
-    [SerializeField] private float distance;
-    [SerializeField] private LayerMask whatIsPlayer;
-    [SerializeField] private float pushstr = 5f;
+namespace Akjange {
+    public class Player1PushMagnet : MonoBehaviour {
+        private Transform _player1Magnet;
+        [SerializeField] private float distance;
+        [SerializeField] private LayerMask whatIsPlayer;
+        [SerializeField] private float pushStr = 5f;
 
-    private bool _magnetOn;
-    private Vector2 _pushDir;
-    private Rigidbody2D _player2Rb;
+        private bool _magnetOn;
+        private Vector2 _pushDir;
+        private Rigidbody2D _player2Rb;
 
-    private void Awake()
-    {
-        _player1Magnet = transform.root;
-    }
-
-    public void OnInputMagnet()
-    {
-        _magnetOn = !_magnetOn;
-    }
-
-    private void FixedUpdate()
-    {
-        if (!_magnetOn) return;
-
-        var hit = Physics2D.OverlapCircle(transform.position, distance, whatIsPlayer);
-        if (hit == null)
+        private void Awake()
         {
-            _player2Rb = null;
-            return;
+            _player1Magnet = transform.root;
         }
 
-        if (_player2Rb == null)
-            _player2Rb = hit.GetComponent<Rigidbody2D>();
+        public void OnInputMagnet()
+        {
+            _magnetOn = !_magnetOn;
+        }
+
+        private void FixedUpdate()
+        {
+            if (!_magnetOn) return;
+
+            var hit = Physics2D.OverlapCircle(transform.position, distance, whatIsPlayer);
+            if (hit == null)
+            {
+                _player2Rb = null;
+                return;
+            }
+
+            if (_player2Rb == null)
+                _player2Rb = hit.GetComponent<Rigidbody2D>();
+
+            float dist = (_player2Rb.transform.position - transform.position).magnitude;
         
-        _pushDir = (Vector2)hit.transform.position - (Vector2)_player1Magnet.position;
+            _pushDir = (Vector2)hit.transform.position - (Vector2)_player1Magnet.position;
 
-        _player2Rb.AddForce(_pushDir.normalized * pushstr);
-    }
+            _player2Rb.AddForce(_pushDir.normalized * (pushStr * 1 / dist));
+        }
 
-    private void OnDrawGizmos() {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, distance);
+        private void OnDrawGizmos() {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, distance);
+        }
     }
 }

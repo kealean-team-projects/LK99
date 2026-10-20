@@ -1,3 +1,5 @@
-﻿public interface IPlayer1Magnet {
-    void OnInputMagnet();
+﻿namespace Akjange {
+    public interface IPlayer1Magnet {
+        void OnInputMagnet();
+    }
 }
