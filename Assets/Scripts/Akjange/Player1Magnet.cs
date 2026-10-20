@@ -6,10 +6,10 @@ public class Player1Magnet : MonoBehaviour, IPlayer1Magnet {
     private Transform _player1Magnet;
     [SerializeField] private float distance;
     [SerializeField] private LayerMask whatIsPlayer;
-    [SerializeField] private float pushstr = 5f;
+    [SerializeField] private float pullstr = 5f;
 
     private bool _magnetOn;
-    private Vector2 _pushDir;
+    private Vector2 _magnetPos;
     private Rigidbody2D _player2Rb;
 
     private void Awake()
@@ -21,7 +21,6 @@ public class Player1Magnet : MonoBehaviour, IPlayer1Magnet {
     {
         _magnetOn = !_magnetOn;
     }
-    
 
     private void FixedUpdate()
     {
@@ -31,9 +30,10 @@ public class Player1Magnet : MonoBehaviour, IPlayer1Magnet {
         if (hit == null) return;
         if(_player2Rb == null)
             _player2Rb = hit.GetComponent<Rigidbody2D>();
-        _pushDir = (Vector2)hit.transform.position - (Vector2)_player1Magnet.position;
 
-        _player2Rb.AddForce(_pushDir.normalized * pushstr);
+        _magnetPos = (Vector2)_player1Magnet.position - (Vector2)hit.transform.position;
+
+        _player2Rb.AddForce(_magnetPos.normalized * pullstr);
     }
 
     private void OnDrawGizmos() {
