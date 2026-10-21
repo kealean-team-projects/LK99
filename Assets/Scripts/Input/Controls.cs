@@ -203,7 +203,7 @@ namespace Scripts.Input
                     ""id"": ""f8f4ebe9-70e1-4930-a11a-6ed509697aba"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": ""Hold"",
+                    ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
                 },

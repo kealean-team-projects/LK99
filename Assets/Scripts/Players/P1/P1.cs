@@ -1,4 +1,6 @@
-﻿using Agents;
+﻿using System;
+using Agents;
+using Akjange;
 using FSM;
 using Input;
 using Players.P1.State;
@@ -27,7 +29,7 @@ namespace Players.P1
             base.AfterAwake();
             _stateMachine = new StateMachine();
             _inputReceiver = gameObject.GetComponentInChildren<InputReceiverForP1>();
-            _player1Magnet = gameObject.GetComponentInChildren<Player1Magnet>();
+            _player1Magnet = gameObject.GetComponent<Player1Magnet>();
             _inputReceiver.OnJumpKeyPressed += OnJump;
             _inputReceiver.OnInteractKeyPressed += OnInteract;
             _stateMachine.AddState((int)P1StateType.Idle, new P1IdleState(this, _stateMachine));
@@ -42,6 +44,16 @@ namespace Players.P1
         private void OnJump()
         {
             Mover.SetJump(jumpForce);
+        }
+
+        private void OnCollisionEnter2D(Collision2D other) {
+            if(!other.gameObject.CompareTag("Player2")) return;
+            _player1Magnet.CanMag = false;
+        }
+
+        private void OnCollisionExit2D(Collision2D other) {
+            if(!other.gameObject.CompareTag("Player2")) return;
+            _player1Magnet.CanMag = true;
         }
 
         protected override void Update()
