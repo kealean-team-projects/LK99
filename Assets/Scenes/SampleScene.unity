@@ -2892,7 +2892,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9c7f3b01d9343bb92c9263cb0faf6d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Players.P1.Player1
-  speed: 5
+  speed: 10
   jumpForce: 10
 --- !u!114 &951392760
 MonoBehaviour:
@@ -3134,7 +3134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32b58dc4d3b95e34cbc677ed97987aa6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Players.P2_Insik.P2
-  speed: 5
+  speed: 10
   jumpForce: 10
 --- !u!114 &1350635819
 MonoBehaviour:
