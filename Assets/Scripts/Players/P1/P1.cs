@@ -1,31 +1,48 @@
-﻿using System;
-using Agents;
+﻿using Agents;
 using Akjange;
 using FSM;
 using Input;
 using Players.P1.State;
 using UnityEngine;
 
-namespace Players.P1
-{
-    enum P1StateType
-    {
+namespace Players.P1 {
+    internal enum P1StateType {
         Idle = 0,
         Walk = 1,
         Hit = 2,
         Jmup = 3
     }
-    public class P1 : Agent
-    {
-        private IInputReceiverForP1 _inputReceiver;
-        private StateMachine _stateMachine;
-        private IPlayer1Magnet _player1Magnet;
 
+    public class P1 : Agent {
         [SerializeField] private float jumpForce;
-        
-        
-        protected override void AfterAwake()
-        {
+        private IInputReceiverForP1 _inputReceiver;
+        private IPlayer1Magnet _player1Magnet;
+        private StateMachine _stateMachine;
+
+        protected override void Update() {
+            base.Update();
+            Input = _inputReceiver.MoveDirP1;
+            _stateMachine.CurState.Tick();
+        }
+
+        protected override void OnDestroy() {
+            base.OnDestroy();
+            _inputReceiver.OnJumpKeyPressed -= OnJump;
+            _inputReceiver.OnInteractKeyPressed -= OnInteract;
+        }
+
+        private void OnCollisionEnter2D(Collision2D other) {
+            if (!other.gameObject.CompareTag("Player2")) return;
+            _player1Magnet.CanMag = false;
+        }
+
+        private void OnCollisionExit2D(Collision2D other) {
+            if (!other.gameObject.CompareTag("Player2")) return;
+            _player1Magnet.CanMag = true;
+        }
+
+
+        protected override void AfterAwake() {
             base.AfterAwake();
             _stateMachine = new StateMachine();
             _inputReceiver = gameObject.GetComponentInChildren<InputReceiverForP1>();
@@ -41,33 +58,8 @@ namespace Players.P1
             _player1Magnet.OnInputMagnet();
         }
 
-        private void OnJump()
-        {
+        private void OnJump() {
             Mover.SetJump(jumpForce);
-        }
-
-        private void OnCollisionEnter2D(Collision2D other) {
-            if(!other.gameObject.CompareTag("Player2")) return;
-            _player1Magnet.CanMag = false;
-        }
-
-        private void OnCollisionExit2D(Collision2D other) {
-            if(!other.gameObject.CompareTag("Player2")) return;
-            _player1Magnet.CanMag = true;
-        }
-
-        protected override void Update()
-        {
-            base.Update();
-            Input = _inputReceiver.MoveDirP1;
-            _stateMachine.CurState.Tick();
-        }
-
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            _inputReceiver.OnJumpKeyPressed -= OnJump;
-            _inputReceiver.OnInteractKeyPressed -= OnInteract;
         }
     }
 }

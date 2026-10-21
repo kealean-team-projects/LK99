@@ -20,10 +20,8 @@ using Window = UnityEditor.PackageManager.UI.Window;
 
 [assembly: InternalsVisibleTo("PrimeTween.Internal")]
 
-namespace PrimeTween
-{
-    internal class PrimeTweenInstaller : ScriptableObject
-    {
+namespace PrimeTween {
+    internal class PrimeTweenInstaller : ScriptableObject {
         [SerializeField] internal SceneAsset demoScene;
         [SerializeField] internal SceneAsset demoSceneUrp;
         [SerializeField] internal SceneAsset demoScenePro;
@@ -31,21 +29,18 @@ namespace PrimeTween
         [SerializeField] internal Color uninstallButtonColor;
 
         [ContextMenu(nameof(ResetReviewRequest))]
-        private void ResetReviewRequest()
-        {
+        private void ResetReviewRequest() {
             ReviewRequest.ResetReviewRequest();
         }
 
         [ContextMenu(nameof(DebugReviewRequest))]
-        private void DebugReviewRequest()
-        {
+        private void DebugReviewRequest() {
             ReviewRequest.DebugReviewRequest();
         }
     }
 
     [CustomEditor(typeof(PrimeTweenInstaller), false)]
-    internal class InstallerInspector : Editor
-    {
+    internal class InstallerInspector : Editor {
         internal const string pluginName = "PrimeTween";
         internal const string pluginPackageId = "com.kyrylokuzyk.primetween";
         internal const string packagesPath = "Packages/com.kyrylokuzyk.primetween.tgz";
@@ -63,25 +58,20 @@ namespace PrimeTween
         private GUIStyle uninstallButtonStyle;
         private GUIStyle wordWrapLabelStyle;
 
-        private void OnEnable()
-        {
+        private void OnEnable() {
             isInstalled = CheckPluginInstalled();
             hasNewTgz = File.Exists(newAssetsPath);
         }
 
         /// Use Package Manager because Unity 2018 doesn't support version defines
-        private static bool CheckPluginInstalled()
-        {
+        private static bool CheckPluginInstalled() {
             var listRequest = Client.List(true);
-            while (!listRequest.IsCompleted)
-            {
-            }
+            while (!listRequest.IsCompleted) { }
 
             return listRequest.Result.Any(_ => _.name == pluginPackageId);
         }
 
-        public override void OnInspectorGUI()
-        {
+        public override void OnInspectorGUI() {
             if (boldButtonStyle == null) boldButtonStyle = new GUIStyle(GUI.skin.button) { fontStyle = FontStyle.Bold };
             var installer = (PrimeTweenInstaller)target;
             if (uninstallButtonStyle == null)
@@ -94,16 +84,13 @@ namespace PrimeTween
             Space(8);
             Label(pluginName, EditorStyles.boldLabel);
             Space(4);
-            if (!isInstalled)
-            {
+            if (!isInstalled) {
                 if (Button("Install " + pluginName)) installPlugin();
                 return;
             }
 
-            if (hasNewTgz)
-            {
-                if (Button($"Update to {version}", boldButtonStyle))
-                {
+            if (hasNewTgz) {
+                if (Button($"Update to {version}", boldButtonStyle)) {
                     ReviewRequest.OnPackageUpdate();
                     hasNewTgz = false;
                 }
@@ -121,11 +108,9 @@ namespace PrimeTween
                 renderPipelineAsset;
 #endif
             var isUrp = rpAsset != null && rpAsset.GetType().Name.Contains("Universal");
-            if (Button("Open Demo", boldButtonStyle))
-            {
+            if (Button("Open Demo", boldButtonStyle)) {
                 var demoScene = isUrp ? installer.demoSceneUrp : installer.demoScene;
-                if (demoScene == null)
-                {
+                if (demoScene == null) {
                     Debug.LogError("Please re-import the plugin from Asset Store and import the 'Demo' folder.\n");
                     return;
                 }
@@ -145,8 +130,7 @@ namespace PrimeTween
             }
 #endif
 #if UNITY_2019_4_OR_NEWER
-            if (Button("Import Basic Examples"))
-            {
+            if (Button("Import Basic Examples")) {
                 EditorUtility.DisplayDialog(pluginName,
                     $"Please select the '{pluginName}' package in 'Package Manager', then press the 'Samples/Import' button at the bottom of the plugin's description.",
                     "Ok");
@@ -156,8 +140,7 @@ namespace PrimeTween
             if (Button("Support")) Application.OpenURL("https://github.com/KyryloKuzyk/PrimeTween#support");
 
             Space(8);
-            if (Button("Uninstall", uninstallButtonStyle))
-            {
+            if (Button("Uninstall", uninstallButtonStyle)) {
                 MoveToAssets();
                 Client.Remove(pluginPackageId);
                 isInstalled = false;
@@ -167,8 +150,7 @@ namespace PrimeTween
                 Debug.Log(msg);
             }
 
-            if (EditorPrefs.GetBool(InsertCallbackBug.showInsertCallbackBugUi, false))
-            {
+            if (EditorPrefs.GetBool(InsertCallbackBug.showInsertCallbackBugUi, false)) {
                 Space(24);
                 Label("Updating from PrimeTween [1.1.10 - 1.1.22]", EditorStyles.boldLabel);
                 Label(
@@ -187,22 +169,18 @@ namespace PrimeTween
             Label("Enjoying PrimeTween?", EditorStyles.boldLabel);
             Label("Consider leaving an <b>honest review</b> and starring PrimeTween on GitHub!\n\n" +
                   "Honest reviews make PrimeTween better and help other developers discover it.", wordWrapLabelStyle);
-            if (Button("Leave review!", GUI.skin.button))
-            {
+            if (Button("Leave review!", GUI.skin.button)) {
                 ReviewRequest.DisableReviewRequest();
                 ReviewRequest.OpenReviewsURL();
             }
         }
 
-        private static void installPlugin()
-        {
+        private static void installPlugin() {
             if (!MoveToPackages()) return;
             ReviewRequest.OnBeforeInstall();
             var path = $"file:../{packagesPath}";
             var addRequest = Client.Add(path);
-            while (!addRequest.IsCompleted)
-            {
-            }
+            while (!addRequest.IsCompleted) { }
 
             if (addRequest.Status == StatusCode.Success)
                 Debug.Log($"{pluginName} {version} installed successfully.\n" +
@@ -213,23 +191,19 @@ namespace PrimeTween
                     $"Please re-import the plugin from the Asset Store and check that the file exists: [{path}].\n\n{addRequest.Error?.message}\n");
         }
 
-        internal static bool MoveToPackages()
-        {
+        internal static bool MoveToPackages() {
             string origPath;
-            if (File.Exists(newAssetsPath))
-            {
+            if (File.Exists(newAssetsPath)) {
                 origPath = newAssetsPath;
 
                 // delete the old file from before the Unity 6.5.5 fix
                 File.Delete(assetsPath);
                 File.Delete(assetsPath + ".meta");
             }
-            else if (File.Exists(assetsPath))
-            {
+            else if (File.Exists(assetsPath)) {
                 origPath = assetsPath;
             }
-            else
-            {
+            else {
                 Debug.LogError(
                     $"The installation archive is missing: '{newAssetsPath}'. Please re-import PrimeTween from Asset Store.");
                 return false;
@@ -241,10 +215,8 @@ namespace PrimeTween
             return true;
         }
 
-        private static void MoveToAssets()
-        {
-            if (File.Exists(packagesPath))
-            {
+        private static void MoveToAssets() {
+            if (File.Exists(packagesPath)) {
                 File.Delete(assetsPath);
                 File.Move(packagesPath, assetsPath);
                 File.WriteAllText(assetsPath + ".meta", @"fileFormatVersion: 2
@@ -259,19 +231,14 @@ DefaultImporter:
         }
 
         [InitializeOnLoadMethod]
-        private static void InitOnLoad()
-        {
-            AssetDatabase.importPackageCompleted += name =>
-            {
-                if (name.Contains(pluginName))
-                {
+        private static void InitOnLoad() {
+            AssetDatabase.importPackageCompleted += name => {
+                if (name.Contains(pluginName)) {
                     ReviewRequest.log($"importPackageCompleted {pluginName}");
-                    if (CheckPluginInstalled())
-                    {
+                    if (CheckPluginInstalled()) {
                         ReviewRequest.OnPackageUpdate();
                     }
-                    else
-                    {
+                    else {
                         var installer =
                             AssetDatabase.LoadAssetAtPath<PrimeTweenInstaller>(
                                 "Assets/Plugins/PrimeTween/PrimeTweenInstaller.asset");
@@ -281,8 +248,7 @@ DefaultImporter:
                         EditorGUIUtility.PingObject(installer);
                         EditorApplication.update += InstallAndUnsubscribeFromUpdate;
 
-                        void InstallAndUnsubscribeFromUpdate()
-                        {
+                        void InstallAndUnsubscribeFromUpdate() {
                             EditorApplication.update -= InstallAndUnsubscribeFromUpdate;
                             installPlugin();
                         }
@@ -292,14 +258,10 @@ DefaultImporter:
         }
     }
 
-    internal static class FixedUpdateParameterMigration
-    {
-        internal static string[] FindLocalScriptGuids()
-        {
+    internal static class FixedUpdateParameterMigration {
+        internal static string[] FindLocalScriptGuids() {
             var listRequest = Client.List(true);
-            while (!listRequest.IsCompleted)
-            {
-            }
+            while (!listRequest.IsCompleted) { }
 
             Assert.AreEqual(StatusCode.Success, listRequest.Status);
             var folders = listRequest.Result
@@ -311,27 +273,22 @@ DefaultImporter:
             return AssetDatabase.FindAssets("t:Script", folders);
         }
 
-        internal static bool Process(string[] scripts, bool? fixAutomatically = null)
-        {
+        internal static bool Process(string[] scripts, bool? fixAutomatically = null) {
             var logSb = new StringBuilder();
             var fileSb = new StringBuilder();
-            foreach (var guid in scripts)
-            {
+            foreach (var guid in scripts) {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
                 var textAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
                 var text = textAsset.text;
                 if (!Regex.IsMatch(text, @"using PrimeTween\s*;")) continue;
                 var parameterMatches = Regex.Matches(text, @"useFixedUpdate\s*:");
-                if (parameterMatches.Count > 0)
-                {
+                if (parameterMatches.Count > 0) {
                     if (!fixAutomatically.HasValue) return true;
                     logSb.Clear();
-                    if (fixAutomatically.Value)
-                    {
+                    if (fixAutomatically.Value) {
                         fileSb.Clear();
                         fileSb.Append(text);
-                        for (var i = parameterMatches.Count - 1; i >= 0; i--)
-                        {
+                        for (var i = parameterMatches.Count - 1; i >= 0; i--) {
                             var paramMatch = parameterMatches[i];
                             fileSb.Remove(paramMatch.Index, paramMatch.Length);
                             fileSb.Insert(paramMatch.Index, "updateType:");
@@ -341,8 +298,7 @@ DefaultImporter:
                         logSb.Append(
                             $"PrimeTween automatically renamed ({parameterMatches.Count}) occurrences of 'useFixedUpdate' to 'updateType' in file '{textAsset.name}.cs':\n");
                     }
-                    else
-                    {
+                    else {
                         logSb.Append(
                             $"PrimeTween: please rename ({parameterMatches.Count}) occurrences of 'useFixedUpdate' to 'updateType' in file '{textAsset.name}.cs':\n");
                     }
@@ -358,16 +314,13 @@ DefaultImporter:
         }
     }
 
-    internal static class ReviewRequest
-    {
+    internal static class ReviewRequest {
         private const string version = InstallerInspector.version;
         private const string canAskKey = "PrimeTween.canAskForReview";
         private const string versionKey = "PrimeTween.version";
 
-        private static bool UNITY_2018
-        {
-            get
-            {
+        private static bool UNITY_2018 {
+            get {
 #if UNITY_2018
                     return true;
 #else
@@ -376,17 +329,14 @@ DefaultImporter:
             }
         }
 
-        private static string savedVersion
-        {
+        private static string savedVersion {
             get => EditorPrefs.GetString(versionKey);
             set => EditorPrefs.SetString(versionKey, value);
         }
 
-        internal static void OnPackageUpdate()
-        {
+        internal static void OnPackageUpdate() {
             log("OnPackageUpdate");
-            if (!File.Exists(InstallerInspector.newAssetsPath))
-            {
+            if (!File.Exists(InstallerInspector.newAssetsPath)) {
                 Debug.LogError(
                     $"The installation archive is missing: '{InstallerInspector.newAssetsPath}'. Please re-import PrimeTween from Asset Store.");
                 return;
@@ -394,8 +344,7 @@ DefaultImporter:
 
             var shouldAskForReview = true;
             var scriptGuids = FixedUpdateParameterMigration.FindLocalScriptGuids();
-            if (FixedUpdateParameterMigration.Process(scriptGuids))
-            {
+            if (FixedUpdateParameterMigration.Process(scriptGuids)) {
                 shouldAskForReview = false;
                 const string msg =
                     "'bool useFixedUpdate' parameter was changed to 'UpdateType updateType' in version 1.3.0, which will cause breaking changes in your current project.\n" +
@@ -408,15 +357,13 @@ DefaultImporter:
                     "Fix manually");
                 var cancelMessage =
                     $"PrimeTween: update to {version} was cancelled. You can trigger update manually from 'Assets/Plugins/PrimeTween/PrimeTweenInstaller'.";
-                if (response == 1)
-                {
+                if (response == 1) {
                     Debug.LogWarning(cancelMessage);
                     return;
                 }
 
                 if (!EditorUtility.DisplayDialog($"{InstallerInspector.pluginName} {version}",
-                        "Please back up your project before proceeding.", "OK", "Cancel"))
-                {
+                        "Please back up your project before proceeding.", "OK", "Cancel")) {
                     Debug.LogWarning(cancelMessage);
                     return;
                 }
@@ -426,40 +373,33 @@ DefaultImporter:
             }
 
             if (!InstallerInspector.MoveToPackages()) return;
-            if (UNITY_2018)
-            {
+            if (UNITY_2018) {
                 var removeRequest = Client.Remove(InstallerInspector.pluginPackageId);
-                while (!removeRequest.IsCompleted)
-                {
-                }
+                while (!removeRequest.IsCompleted) { }
 
                 var path = $"file:../{InstallerInspector.packagesPath}";
                 Client.Add(path);
             }
-            else
-            {
+            else {
                 Client.Add($"file:../{InstallerInspector.packagesPath}");
                 EditorApplication
                     .ExecuteMenuItem("Assets/Refresh"); // AssetDatabase.Refresh() refreshes the project only partially
             }
 
             var prevVersion = savedVersion;
-            if (savedVersion == version)
-            {
+            if (savedVersion == version) {
                 log($"same version {version}");
                 return;
             }
 
             savedVersion = version;
 
-            if (InsertCallbackBug.IsUpdatingFromVersionWithBug(prevVersion))
-            {
+            if (InsertCallbackBug.IsUpdatingFromVersionWithBug(prevVersion)) {
                 InsertCallbackBug.Find();
                 EditorPrefs.SetBool(InsertCallbackBug.showInsertCallbackBugUi, true);
                 shouldAskForReview = false;
             }
-            else
-            {
+            else {
                 EditorPrefs.SetBool(InsertCallbackBug.showInsertCallbackBugUi, false);
             }
 
@@ -467,10 +407,8 @@ DefaultImporter:
             if (shouldAskForReview) TryAskForReview();
         }
 
-        private static void TryAskForReview()
-        {
-            if (!EditorPrefs.GetBool(canAskKey, true))
-            {
+        private static void TryAskForReview() {
+            if (!EditorPrefs.GetBool(canAskKey, true)) {
                 log("can't ask");
                 return;
             }
@@ -484,31 +422,26 @@ DefaultImporter:
             if (response == 0) OpenReviewsURL();
         }
 
-        internal static void OnBeforeInstall()
-        {
+        internal static void OnBeforeInstall() {
             log($"OnBeforeInstall {version}");
             if (string.IsNullOrEmpty(savedVersion)) savedVersion = version;
         }
 
-        internal static void DisableReviewRequest()
-        {
+        internal static void DisableReviewRequest() {
             EditorPrefs.SetBool(canAskKey, false);
         }
 
-        internal static void OpenReviewsURL()
-        {
+        internal static void OpenReviewsURL() {
             Application.OpenURL("https://assetstore.unity.com/packages/slug/252960#reviews");
         }
 
-        internal static void ResetReviewRequest()
-        {
+        internal static void ResetReviewRequest() {
             Debug.Log(nameof(ResetReviewRequest));
             EditorPrefs.DeleteKey(versionKey);
             EditorPrefs.DeleteKey(canAskKey);
         }
 
-        internal static void DebugReviewRequest()
-        {
+        internal static void DebugReviewRequest() {
             Debug.Log(nameof(DebugReviewRequest));
             savedVersion = "1.1.22";
             EditorPrefs.SetBool(canAskKey, false);
@@ -516,22 +449,19 @@ DefaultImporter:
         }
 
         [Conditional("_")]
-        internal static void log(string msg)
-        {
+        internal static void log(string msg) {
             Debug.Log($"ReviewRequest: {msg}");
         }
     }
 
-    internal static class InsertCallbackBug
-    {
+    internal static class InsertCallbackBug {
         internal const string moreInfoUrl = "https://github.com/KyryloKuzyk/PrimeTween/discussions/112";
         internal const string showInsertCallbackBugUi = "PrimeTween.showInsertCallbackBugUi";
         private static Dictionary<short, OpCode> OpCodeDict;
         private static MethodInfo[] methodsWithBug;
         private static MethodInfo[] groupMethods;
 
-        internal static bool IsUpdatingFromVersionWithBug(string prevVersionString)
-        {
+        internal static bool IsUpdatingFromVersionWithBug(string prevVersionString) {
             if (Version.TryParse(prevVersionString, out var prevVersion)
                 && new Version(1, 1, 10) <= prevVersion
                 && prevVersion <= new Version(1, 1, 22)
@@ -540,8 +470,7 @@ DefaultImporter:
             return false;
         }
 
-        internal static void Find()
-        {
+        internal static void Find() {
             OpCodeDict = typeof(OpCodes)
                 .GetFields(BindingFlags.Public | BindingFlags.Static)
                 .Select(x => (OpCode)x.GetValue(null))
@@ -590,22 +519,18 @@ DefaultImporter:
         }
 
         /// https://stackoverflow.com/a/33034906/1951038
-        private static bool FindInMethod(MethodBase method)
-        {
+        private static bool FindInMethod(MethodBase method) {
             var il = method.GetMethodBody()?.GetILAsByteArray();
             if (il == null) return false;
             var bugFound = false;
-            using (var br = new BinaryReader(new MemoryStream(il)))
-            {
-                while (br.BaseStream.Position < br.BaseStream.Length)
-                {
+            using (var br = new BinaryReader(new MemoryStream(il))) {
+                while (br.BaseStream.Position < br.BaseStream.Length) {
                     var firstByte = br.ReadByte();
                     var opCodeValue = firstByte == 0xFE
                         ? BitConverter.ToInt16(new[] { br.ReadByte(), firstByte }, 0)
                         : firstByte;
                     var opCode = OpCodeDict[opCodeValue];
-                    switch (opCode.OperandType)
-                    {
+                    switch (opCode.OperandType) {
                         case OperandType.ShortInlineBrTarget:
                         case OperandType.ShortInlineVar:
                         case OperandType.ShortInlineI:
@@ -636,12 +561,9 @@ DefaultImporter:
                             break;
                         case OperandType.InlineMethod:
                             var token = (int)br.ReadUInt32();
-                            if (method.Module.ResolveMethod(token) is MethodInfo resolvedMethod)
-                            {
-                                if (bugFound)
-                                {
-                                    if (groupMethods.Contains(resolvedMethod))
-                                    {
+                            if (method.Module.ResolveMethod(token) is MethodInfo resolvedMethod) {
+                                if (bugFound) {
+                                    if (groupMethods.Contains(resolvedMethod)) {
                                         Debug.LogError(
                                             $"PrimeTween updated to version {InstallerInspector.version}: potential breaking change found in the '{method.DeclaringType}.{method.Name}()' method.\n" +
                                             "Please double-check the behavior if Group() is called immediately after the ChainCallback() or InsertCallback() and apply the fix manually if necessary.\n" +
@@ -650,8 +572,7 @@ DefaultImporter:
                                         return true;
                                     }
                                 }
-                                else
-                                {
+                                else {
                                     bugFound = isMethodWithBug(resolvedMethod);
                                 }
                             }
@@ -668,15 +589,12 @@ DefaultImporter:
             return false;
         }
 
-        private static bool isMethodWithBug(MethodInfo method)
-        {
+        private static bool isMethodWithBug(MethodInfo method) {
             foreach (var methodWithBug in methodsWithBug)
-                if (methodWithBug.IsGenericMethodDefinition && method.IsGenericMethod)
-                {
+                if (methodWithBug.IsGenericMethodDefinition && method.IsGenericMethod) {
                     if (methodWithBug == method.GetGenericMethodDefinition()) return true;
                 }
-                else if (methodWithBug == method)
-                {
+                else if (methodWithBug == method) {
                     return true;
                 }
 

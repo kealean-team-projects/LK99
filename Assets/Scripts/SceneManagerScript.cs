@@ -1,16 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneManagerScript : MonoBehaviour
-{
-    [SerializeField] private string SceneName;
-    public void GameStart()
-    {
-        SceneManager.LoadScene($"{SceneName}");
+public class SceneManagerScript : MonoBehaviour {
+    public void GameStart() {
+        SceneManager.LoadSceneAsync(1);
     }
 
-    public void ExitGame()
-    {
+    public void ExitGame() {
         Application.Quit();
     }
 }

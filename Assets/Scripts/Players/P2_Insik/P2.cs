@@ -5,26 +5,33 @@ using Input;
 using Players.P2_Insik.State;
 using UnityEngine;
 
-namespace Players.P2_Insik
-{
-    public enum P2StateType 
-    { 
+namespace Players.P2_Insik {
+    public enum P2StateType {
         Idle = 0,
         Walk = 1,
         Hit = 2,
         Jmup = 3
     }
 
-    public class P2 : Agent
-    {
+    public class P2 : Agent {
+        [SerializeField] private float jumpForce;
+        private IPlayer2Magnet _player2Magnet;
         private IInputReceiverForP2 _receiverForP2;
         private StateMachine _stateMachine;
-        private IPlayer2Magnet _player2Magnet;
-        
-        [SerializeField] private float jumpForce;
 
-        protected override void AfterAwake()
-        {
+        protected override void Update() {
+            base.Update();
+            Input = _receiverForP2.MoveDirP2;
+            _stateMachine.CurState.Tick();
+        }
+
+        protected override void OnDestroy() {
+            base.OnDestroy();
+            _receiverForP2.OnJumpKeyPressed -= OnJump;
+            _receiverForP2.OnInteractKeyPressed -= OnInteract;
+        }
+
+        protected override void AfterAwake() {
             base.AfterAwake();
             _stateMachine = new StateMachine();
             _receiverForP2 = gameObject.GetComponentInChildren<InputReceiverForP2>();
@@ -40,23 +47,8 @@ namespace Players.P2_Insik
             _player2Magnet.OnInputMagnet();
         }
 
-        private void OnJump()
-        {
+        private void OnJump() {
             Mover.SetJump(jumpForce);
-        }
-
-        protected override void Update()
-        {
-            base.Update();
-            Input = _receiverForP2.MoveDirP2;
-            _stateMachine.CurState.Tick();
-        }
-
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            _receiverForP2.OnJumpKeyPressed -= OnJump;
-            _receiverForP2.OnInteractKeyPressed -= OnInteract;
         }
     }
 }
