@@ -964,6 +964,7 @@ GameObject:
   - component: {fileID: 654998720}
   - component: {fileID: 654998719}
   - component: {fileID: 654998721}
+  - component: {fileID: 654998722}
   m_Layer: 0
   m_Name: Goal
   m_TagString: Untagged
@@ -1096,6 +1097,19 @@ PolygonCollider2D:
       - {x: -0.5, y: -0.28866667}
       - {x: 0.5, y: -0.28866667}
   m_UseDelaunayMesh: 1
+--- !u!114 &654998722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654998718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cdf40be8e204b18a7c18119f719a97f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Goal
+  sceneNum: 3
 --- !u!1 &1333193192
 GameObject:
   m_ObjectHideFlags: 0
