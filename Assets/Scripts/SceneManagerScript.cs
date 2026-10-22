@@ -7,6 +7,7 @@ public class SceneManagerScript : MonoBehaviour
     [SerializeField] private GameObject setting;
     public void GameStart() {
         SceneManager.LoadSceneAsync(1);
+        SceneManager.LoadSceneAsync(2, LoadSceneMode.Additive);
     }
 
     public void Setting()
