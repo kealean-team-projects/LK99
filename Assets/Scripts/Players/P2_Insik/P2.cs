@@ -18,11 +18,21 @@ namespace Players.P2_Insik {
         private IPlayer2Magnet _player2Magnet;
         private IInputReceiverForP2 _receiverForP2;
         private StateMachine _stateMachine;
+        [SerializeField] private ParticleSystem ps;
+        
+        private bool isMag;
 
         protected override void Update() {
             base.Update();
             Input = _receiverForP2.MoveDirP2;
             _stateMachine.CurState.Tick();
+            
+            if(isMag)
+                ps.Play();
+            else {
+                ps.Pause();
+                ps.Clear();
+            }
         }
 
         protected override void OnDestroy() {
@@ -44,6 +54,7 @@ namespace Players.P2_Insik {
         }
 
         private void OnInteract() {
+            isMag = !isMag;
             _player2Magnet.OnInputMagnet();
         }
 

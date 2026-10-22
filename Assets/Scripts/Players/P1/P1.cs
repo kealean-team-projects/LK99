@@ -4,6 +4,7 @@ using FSM;
 using Input;
 using Players.P1.State;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Players.P1 {
     internal enum P1StateType {
@@ -18,11 +19,27 @@ namespace Players.P1 {
         private IInputReceiverForP1 _inputReceiver;
         private IPlayer1Magnet _player1Magnet;
         private StateMachine _stateMachine;
+        [SerializeField] private GameObject settings;
+        [SerializeField] private ParticleSystem ps;
+        
+        private bool onEsc;
+        private bool isMag;
 
         protected override void Update() {
             base.Update();
             Input = _inputReceiver.MoveDirP1;
             _stateMachine.CurState.Tick();
+            if (Keyboard.current.escapeKey.wasPressedThisFrame) {
+                onEsc = !onEsc;
+                settings.SetActive(onEsc);
+            }
+
+            if(isMag)
+                ps.Play();
+            else {
+                ps.Pause();
+                ps.Clear();
+            }
         }
 
         protected override void OnDestroy() {
@@ -55,6 +72,7 @@ namespace Players.P1 {
         }
 
         private void OnInteract() {
+            isMag = !isMag;
             _player1Magnet.OnInputMagnet();
         }
 
