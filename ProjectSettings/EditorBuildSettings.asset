@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Insik/InsikStage4.unity
     guid: 79fb52d416cf198439d0cf2d2ec82f04
   - enabled: 1
+    path: Assets/Insik/InsikStage5.unity
+    guid: 7753362c23723094db241cc6814b23cf
+  - enabled: 1
     path: Assets/Scenes/End.unity
     guid: 6153c6a4b2d996d46b8182af7cb42732
   m_configObjects:
