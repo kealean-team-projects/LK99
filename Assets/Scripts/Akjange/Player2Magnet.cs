@@ -41,6 +41,8 @@ namespace Akjange {
 
         public void OnInputMagnet() {
             _magnetOn = !_magnetOn;
+            if (_magnetOn)
+                SoundManager.instance.PlaySfx(Sfx.Magnet);
         }
     }
 }

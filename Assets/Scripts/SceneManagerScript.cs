@@ -7,6 +7,7 @@ public class SceneManagerScript : MonoBehaviour {
     public void GameStart() {
         SceneManager.LoadSceneAsync(1);
         SceneManager.LoadSceneAsync(2, LoadSceneMode.Additive);
+        SoundManager.instance.PlayBgm(Bgm.Bgm);
     }
 
     public void Setting() {

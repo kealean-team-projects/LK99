@@ -35,7 +35,10 @@ namespace Input {
 
         public void OnJump(InputAction.CallbackContext context) {
             if (context.performed)
+            {
                 OnJumpKeyPressed?.Invoke();
+
+            }
         }
     }
 }

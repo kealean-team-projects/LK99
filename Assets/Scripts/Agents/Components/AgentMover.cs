@@ -34,7 +34,10 @@ namespace Agents.Components {
 
         public void SetJump(float jumpForce) {
             if (_canJump)
+            {
                 _rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+                SoundManager.instance.PlaySfx(Sfx.Jump);
+            }
         }
     }
 }
