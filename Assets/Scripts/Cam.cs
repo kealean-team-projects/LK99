@@ -1,7 +1,5 @@
-﻿using System;
-using Unity.Cinemachine;
+﻿using Unity.Cinemachine;
 using UnityEngine;
-using PrimeTween;
 
 public class Cam : MonoBehaviour {
     [SerializeField] private CinemachineCamera cinemachineCamera;
@@ -9,6 +7,6 @@ public class Cam : MonoBehaviour {
     [SerializeField] private Transform p2;
 
     private void Update() {
-        cinemachineCamera.Lens.OrthographicSize = Mathf.Clamp((p1.position - p2.position).magnitude, 8, 50);
+        cinemachineCamera.Lens.OrthographicSize = Mathf.Clamp((p1.position - p2.position).magnitude * 2, 8, 100);
     }
 }

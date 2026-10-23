@@ -15,20 +15,21 @@ namespace Players.P2_Insik {
 
     public class P2 : Agent {
         [SerializeField] private float jumpForce;
+        [SerializeField] private ParticleSystem ps;
         private IPlayer2Magnet _player2Magnet;
         private IInputReceiverForP2 _receiverForP2;
         private StateMachine _stateMachine;
-        [SerializeField] private ParticleSystem ps;
-        
+
         private bool isMag;
 
         protected override void Update() {
             base.Update();
             Input = _receiverForP2.MoveDirP2;
             _stateMachine.CurState.Tick();
-            
-            if(isMag)
+
+            if (isMag) {
                 ps.Play();
+            }
             else {
                 ps.Pause();
                 ps.Clear();
