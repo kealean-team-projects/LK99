@@ -16,14 +16,14 @@ namespace Players.P1 {
 
     public class P1 : Agent {
         [SerializeField] private float jumpForce;
+        [SerializeField] private GameObject settings;
+        [SerializeField] private ParticleSystem ps;
         private IInputReceiverForP1 _inputReceiver;
         private IPlayer1Magnet _player1Magnet;
         private StateMachine _stateMachine;
-        [SerializeField] private GameObject settings;
-        [SerializeField] private ParticleSystem ps;
-        
-        private bool onEsc;
         private bool isMag;
+
+        private bool onEsc;
 
         protected override void Update() {
             base.Update();
@@ -34,8 +34,9 @@ namespace Players.P1 {
                 settings.SetActive(onEsc);
             }
 
-            if(isMag)
+            if (isMag) {
                 ps.Play();
+            }
             else {
                 ps.Pause();
                 ps.Clear();

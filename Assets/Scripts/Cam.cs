@@ -1,7 +1,5 @@
-﻿using System;
-using Unity.Cinemachine;
+﻿using Unity.Cinemachine;
 using UnityEngine;
-using PrimeTween;
 
 public class Cam : MonoBehaviour {
     [SerializeField] private CinemachineCamera cinemachineCamera;

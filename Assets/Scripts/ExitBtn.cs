@@ -6,6 +6,7 @@ public class ExitBtn : MonoBehaviour {
     public void PressGuide() {
         panel.SetActive(true);
     }
+
     public void PressExit() {
         panel.SetActive(false);
     }
