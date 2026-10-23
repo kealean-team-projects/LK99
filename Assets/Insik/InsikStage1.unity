@@ -1173,7 +1173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c3e47c51c9741118176ecd538c409a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 1444904817}
 --- !u!61 &730236339
 BoxCollider2D:
   m_ObjectHideFlags: 0
