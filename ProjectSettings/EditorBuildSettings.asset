@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Insik/InsikStage3.unity
     guid: 5503386b8a487484499b2282c64ee9f0
   - enabled: 1
-    path: Assets/Insik/InsikStage4.unity
+    path: Assets/Insik/InsikStage2.unity
     guid: a69ef705b6c499c479b5a415a8868264
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
