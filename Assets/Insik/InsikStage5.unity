@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 173950174}
   - component: {fileID: 173950173}
   - component: {fileID: 173950175}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -269,7 +269,7 @@ GameObject:
   - component: {fileID: 191637177}
   - component: {fileID: 191637176}
   - component: {fileID: 191637178}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -408,7 +408,7 @@ GameObject:
   - component: {fileID: 198640209}
   - component: {fileID: 198640208}
   - component: {fileID: 198640207}
-  - component: {fileID: 198640206}
+  - component: {fileID: 198640210}
   m_Layer: 0
   m_Name: Goal
   m_TagString: Untagged
@@ -416,19 +416,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &198640206
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 198640205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1cdf40be8e204b18a7c18119f719a97f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Goal
-  sceneNum: 6
 --- !u!60 &198640207
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -554,6 +541,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &198640210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198640205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aed920981314619b5f35d4ab9c54024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnEnd
 --- !u!1 &526267866
 GameObject:
   m_ObjectHideFlags: 0
@@ -584,7 +583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c3e47c51c9741118176ecd538c409a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeadZone
-  spawnPoint: {fileID: 0}
+  spawnPoint: {fileID: 579302953}
 --- !u!61 &526267868
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -688,7 +687,7 @@ GameObject:
   - component: {fileID: 601323760}
   - component: {fileID: 601323761}
   - component: {fileID: 601323762}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -827,7 +826,7 @@ GameObject:
   - component: {fileID: 614914646}
   - component: {fileID: 614914645}
   - component: {fileID: 614914647}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -966,7 +965,7 @@ GameObject:
   - component: {fileID: 659391827}
   - component: {fileID: 659391826}
   - component: {fileID: 659391828}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1105,7 +1104,7 @@ GameObject:
   - component: {fileID: 765544079}
   - component: {fileID: 765544078}
   - component: {fileID: 765544080}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1244,7 +1243,7 @@ GameObject:
   - component: {fileID: 1173328734}
   - component: {fileID: 1173328733}
   - component: {fileID: 1173328735}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1383,7 +1382,7 @@ GameObject:
   - component: {fileID: 1428262723}
   - component: {fileID: 1428262722}
   - component: {fileID: 1428262724}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1522,7 +1521,7 @@ GameObject:
   - component: {fileID: 1468630481}
   - component: {fileID: 1468630480}
   - component: {fileID: 1468630482}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1661,7 +1660,7 @@ GameObject:
   - component: {fileID: 1479225449}
   - component: {fileID: 1479225448}
   - component: {fileID: 1479225450}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1800,7 +1799,7 @@ GameObject:
   - component: {fileID: 1490308521}
   - component: {fileID: 1490308520}
   - component: {fileID: 1490308522}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1939,7 +1938,7 @@ GameObject:
   - component: {fileID: 1501427412}
   - component: {fileID: 1501427411}
   - component: {fileID: 1501427413}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2078,7 +2077,7 @@ GameObject:
   - component: {fileID: 1569607020}
   - component: {fileID: 1569607019}
   - component: {fileID: 1569607021}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2217,7 +2216,7 @@ GameObject:
   - component: {fileID: 1802759025}
   - component: {fileID: 1802759024}
   - component: {fileID: 1802759026}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2356,7 +2355,7 @@ GameObject:
   - component: {fileID: 1871363579}
   - component: {fileID: 1871363578}
   - component: {fileID: 1871363580}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2544,7 +2543,7 @@ GameObject:
   - component: {fileID: 1954488564}
   - component: {fileID: 1954488563}
   - component: {fileID: 1954488565}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2683,7 +2682,7 @@ GameObject:
   - component: {fileID: 2119128672}
   - component: {fileID: 2119128671}
   - component: {fileID: 2119128673}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2822,7 +2821,7 @@ GameObject:
   - component: {fileID: 2142280744}
   - component: {fileID: 2142280743}
   - component: {fileID: 2142280745}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: w (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
