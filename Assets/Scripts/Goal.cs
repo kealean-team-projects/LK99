@@ -1,11 +1,21 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using Core;
+using UnityEngine;
+using UnityEngine.Serialization;
 
-public class Goal : MonoBehaviour {
-    [SerializeField] private int sceneNum; // 틀리면 조됨ㅇㅇ
+public sealed class Goal : MonoBehaviour {
+    [FormerlySerializedAs("sceneNum")]
+    [SerializeField] private int nextStageSceneIndex;
+
+    private ISceneLoader _sceneLoader;
+    private bool _isTriggered;
+
+    private void Awake() {
+        _sceneLoader = UnitySceneLoader.Default;
+    }
 
     private void OnTriggerEnter2D(Collider2D other) {
-        SceneManager.LoadSceneAsync(1);
-        SceneManager.LoadSceneAsync(sceneNum, LoadSceneMode.Additive);
+        if (_isTriggered || !PlayerTags.IsPlayer(other)) return;
+        _isTriggered = true;
+        _sceneLoader.LoadStage(nextStageSceneIndex);
     }
 }

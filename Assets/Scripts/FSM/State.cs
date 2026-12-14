@@ -2,12 +2,12 @@
 
 namespace FSM {
     public abstract class State {
-        protected Agent _agent;
-        protected StateMachine _stateMachine;
+        protected Agent Agent { get; }
+        protected StateMachine StateMachine { get; }
 
-        public State(Agent agent, StateMachine stateMachine) {
-            _agent = agent;
-            _stateMachine = stateMachine;
+        protected State(Agent agent, StateMachine stateMachine) {
+            Agent = agent;
+            StateMachine = stateMachine;
         }
 
         public virtual void Enter() { }

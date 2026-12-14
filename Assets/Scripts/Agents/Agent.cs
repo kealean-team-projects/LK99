@@ -6,20 +6,16 @@ namespace Agents {
         [SerializeField] private float speed;
 
         protected IAgentMover Mover { get; private set; }
-        public float Input { get; protected set; }
+        public float MoveInput { get; protected set; }
 
         private void Awake() {
-            Mover = GetComponentInChildren<AgentMover>();
+            Mover = GetComponentInChildren<IAgentMover>();
             AfterAwake();
         }
 
-        protected virtual void Update() { }
-
         private void FixedUpdate() {
-            Mover.SetMove(Input * speed);
+            Mover?.SetMove(MoveInput * speed);
         }
-
-        protected virtual void OnDestroy() { }
 
         protected virtual void AfterAwake() { }
     }

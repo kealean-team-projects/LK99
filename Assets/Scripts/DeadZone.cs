@@ -1,10 +1,11 @@
-﻿using UnityEngine;
+﻿using Core;
+using UnityEngine;
 
-public class DeadZone : MonoBehaviour {
+public sealed class DeadZone : MonoBehaviour {
     [SerializeField] private Transform spawnPoint;
 
     private void OnTriggerEnter2D(Collider2D other) {
-        if (other.CompareTag("Player2") || other.CompareTag("Player"))
-            other.gameObject.transform.position = spawnPoint.position;
+        if (spawnPoint == null || !PlayerTags.IsPlayer(other)) return;
+        other.transform.position = spawnPoint.position;
     }
 }

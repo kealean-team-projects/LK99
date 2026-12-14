@@ -1,17 +1,26 @@
+using Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
-public class SceneManagerScript : MonoBehaviour {
-    [SerializeField] private GameObject setting;
+public sealed class SceneManagerScript : MonoBehaviour {
+    [FormerlySerializedAs("setting")]
+    [SerializeField] private GameObject settingPanel;
+
+    private ISceneLoader _sceneLoader;
+
+    private void Awake() {
+        _sceneLoader = UnitySceneLoader.Default;
+    }
 
     public void GameStart() {
-        SceneManager.LoadSceneAsync(1);
-        SceneManager.LoadSceneAsync(2, LoadSceneMode.Additive);
-        SoundManager.instance.PlayBgm(Bgm.Bgm);
+        _sceneLoader.LoadStage(UnitySceneLoader.FirstStageSceneIndex);
+        AudioServices.Current?.PlayBgm(Bgm.Bgm);
     }
 
     public void Setting() {
-        setting.SetActive(true);
+        if (settingPanel != null) {
+            settingPanel.SetActive(true);
+        }
     }
 
     public void ExitGame() {

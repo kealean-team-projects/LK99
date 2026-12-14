@@ -1,44 +1,15 @@
-﻿using System;
-using Scripts.Input;
-using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using Scripts.Input;
 
 namespace Input {
-    public class InputReceiverForP2 : MonoBehaviour, Controls.IPlayer1Actions, IInputReceiverForP2 {
-        private Controls _controls;
-
-        private void Awake() {
-            _controls = new Controls();
-            _controls.Enable();
-            _controls.Player1.SetCallbacks(this);
+    public sealed class InputReceiverForP2 : InputReceiverBase, Controls.IPlayer1Actions {
+        protected override void BindActions(Controls controls) {
+            controls.Player1.SetCallbacks(this);
+            controls.Player1.Enable();
         }
 
-        private void OnDestroy() {
-            _controls.Disable();
-            _controls.Dispose();
-            _controls = null;
-        }
-
-        public event Action OnJumpKeyPressed;
-        public event Action OnInteractKeyPressed;
-
-        public float MoveDirP2 { get; private set; }
-
-        public void OnMove(InputAction.CallbackContext context) {
-            MoveDirP2 = context.ReadValue<float>();
-        }
-
-        public void OnInteract(InputAction.CallbackContext context) {
-            if (context.performed)
-                OnInteractKeyPressed?.Invoke();
-        }
-
-        public void OnJump(InputAction.CallbackContext context) {
-            if (context.performed)
-            {
-                OnJumpKeyPressed?.Invoke();
-
-            }
+        protected override void UnbindActions(Controls controls) {
+            controls.Player1.SetCallbacks(null);
+            controls.Player1.Disable();
         }
     }
 }

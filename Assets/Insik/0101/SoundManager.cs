@@ -1,79 +1,74 @@
-using System;
-using System.Collections.Generic;
+using Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public enum Bgm {Bgm}
-public enum Sfx {Jump, Magnet}
-public class SoundManager : MonoBehaviour
-{
-    public static SoundManager instance;
+public sealed class SoundManager : MonoBehaviour, IAudioService {
+    public static IAudioService Instance { get; private set; }
 
     [Header("AudioClip")]
-    [SerializeField] private AudioClip[] BgmClip;
-    [SerializeField] private AudioClip[] SfxClip;
+    [FormerlySerializedAs("BgmClip")]
+    [SerializeField] private AudioClip[] bgmClips;
+    [FormerlySerializedAs("SfxClip")]
+    [SerializeField] private AudioClip[] sfxClips;
 
-    [Header("AudioSourse")]
-    [SerializeField] private AudioSource BgmSourse;
-    [SerializeField] private AudioSource SfxSourse;
+    [Header("AudioSource")]
+    [FormerlySerializedAs("BgmSourse")]
+    [SerializeField] private AudioSource bgmSource;
+    [FormerlySerializedAs("SfxSourse")]
+    [SerializeField] private AudioSource sfxSource;
 
-    private Dictionary<Bgm, AudioClip> BgmDic;
-    private Dictionary<Sfx, AudioClip> SfxDic;
-
-    private void Awake()
-    {
-        if(instance == null)
-        {
-            instance = this;
+    private void Awake() {
+        if (Instance == null) {
+            Instance = this;
+            AudioServices.Current = this;
             DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
             return;
         }
 
-        InitDictionary();
-
-    }
-
-    private void InitDictionary()
-    {
-        BgmDic = new Dictionary<Bgm, AudioClip>();
-        SfxDic = new Dictionary<Sfx, AudioClip>();
-
-        for(int i = 0; i < BgmClip.Length; ++i)
-        {
-            BgmDic[(Bgm)i] = BgmClip[i];
-        }
-        for(int i = 0; i < SfxClip.Length; ++i)
-        {
-            SfxDic[(Sfx)i] = SfxClip[i];
+        if (!ReferenceEquals(Instance, this)) {
+            Destroy(gameObject);
         }
     }
 
-    public void PlayBgm(Bgm BgmType)
-    {
-        if(BgmDic.TryGetValue(BgmType, out var clip))
-        {
-            BgmSourse.clip = clip;
-            BgmSourse.loop = true;
-            BgmSourse.Play();
+    private void OnDestroy() {
+        if (ReferenceEquals(Instance, this)) {
+            Instance = null;
         }
-        else
-        {
-            Debug.Log("없어요 ㅋ");
+
+        if (ReferenceEquals(AudioServices.Current, this)) {
+            AudioServices.Current = null;
         }
     }
 
-    public void PlaySfx(Sfx SfxType)
-    {
-        if(SfxDic.TryGetValue(SfxType, out var clip))
-        {
-            SfxSourse.PlayOneShot(clip);
+    public void PlayBgm(Bgm bgmType) {
+        if (bgmSource == null || !TryGetClip(bgmClips, (int)bgmType, out var clip)) {
+            Debug.LogWarning($"BGM clip not found for {bgmType}.", this);
+            return;
         }
-        else
-        {
-            Debug.Log("없어요 ㅋ");
+
+        if (bgmSource.clip == clip && bgmSource.isPlaying) return;
+
+        bgmSource.clip = clip;
+        bgmSource.loop = true;
+        bgmSource.Play();
+    }
+
+    public void PlaySfx(Sfx sfxType) {
+        if (sfxSource == null || !TryGetClip(sfxClips, (int)sfxType, out var clip)) {
+            Debug.LogWarning($"SFX clip not found for {sfxType}.", this);
+            return;
         }
+
+        sfxSource.PlayOneShot(clip);
+    }
+
+    private static bool TryGetClip(AudioClip[] clips, int index, out AudioClip clip) {
+        if (clips != null && (uint)index < (uint)clips.Length) {
+            clip = clips[index];
+            return clip != null;
+        }
+
+        clip = null;
+        return false;
     }
 }

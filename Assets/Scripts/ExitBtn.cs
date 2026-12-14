@@ -1,13 +1,19 @@
 ﻿using UnityEngine;
 
-public class ExitBtn : MonoBehaviour {
+public sealed class ExitBtn : MonoBehaviour {
     [SerializeField] private GameObject panel;
 
     public void PressGuide() {
-        panel.SetActive(true);
+        SetPanelActive(true);
     }
 
     public void PressExit() {
-        panel.SetActive(false);
+        SetPanelActive(false);
+    }
+
+    private void SetPanelActive(bool isActive) {
+        if (panel != null) {
+            panel.SetActive(isActive);
+        }
     }
 }

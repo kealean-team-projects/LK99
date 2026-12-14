@@ -1,25 +1,33 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
-public class End : MonoBehaviour {
-    private bool _last;
-    [SerializeField] private GameObject Text;
-    
+public sealed class End : MonoBehaviour {
+    [FormerlySerializedAs("Text")]
+    [SerializeField] private GameObject promptText;
+    [SerializeField] private float delaySeconds = 2f;
+
+    private float _remainingDelay;
+    private bool _canQuit;
 
     private void Awake() {
-        StartCoroutine(WaitSome());
-    }
-
-    private IEnumerator WaitSome() {
-        yield return new WaitForSeconds(2);
-        _last = true;
-        Text.SetActive(true);
+        _remainingDelay = delaySeconds;
     }
 
     private void Update() {
-        if(!_last) return;
-        if (Keyboard.current.anyKey.isPressed) {
+        if (!_canQuit) {
+            _remainingDelay -= Time.deltaTime;
+            if (_remainingDelay > 0f) return;
+
+            _canQuit = true;
+            if (promptText != null) {
+                promptText.SetActive(true);
+            }
+
+            return;
+        }
+
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) {
             Application.Quit();
         }
     }
