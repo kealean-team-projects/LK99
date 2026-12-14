@@ -1,0 +1,21 @@
+{
+    "name": "LK99.Players",
+    "rootNamespace": "Players",
+    "references": [
+        "LK99.Core",
+        "LK99.Agents",
+        "LK99.FSM",
+        "LK99.Input",
+        "LK99.Magnet",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -203,7 +203,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 619541238}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
+        m_TargetAssemblyTypeName: SceneManagerScript, LK99.UI
         m_MethodName: ExitGame
         m_Mode: 1
         m_Arguments:
@@ -3462,7 +3462,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 619541237}
-        m_TargetAssemblyTypeName: TipScript, Assembly-CSharp
+        m_TargetAssemblyTypeName: TipScript, LK99.UI
         m_MethodName: Click
         m_Mode: 1
         m_Arguments:

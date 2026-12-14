@@ -3,7 +3,7 @@ using FSM;
 using UnityEngine;
 
 namespace Players.States {
-    public sealed class PlayerWalkState : State {
+    public sealed class PlayerWalkState : PlayerState {
         private const float MoveEpsilon = 0.0001f;
 
         public PlayerWalkState(Agent agent, StateMachine stateMachine) : base(agent, stateMachine) { }

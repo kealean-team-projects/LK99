@@ -1,12 +1,8 @@
-﻿using Agents;
-
-namespace FSM {
+﻿namespace FSM {
     public abstract class State {
-        protected Agent Agent { get; }
         protected StateMachine StateMachine { get; }
 
-        protected State(Agent agent, StateMachine stateMachine) {
-            Agent = agent;
+        protected State(StateMachine stateMachine) {
             StateMachine = stateMachine;
         }
 

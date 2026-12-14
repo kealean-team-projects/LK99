@@ -3,7 +3,7 @@ using FSM;
 using UnityEngine;
 
 namespace Players.States {
-    public sealed class PlayerIdleState : State {
+    public sealed class PlayerIdleState : PlayerState {
         private const float MoveEpsilon = 0.0001f;
 
         public PlayerIdleState(Agent agent, StateMachine stateMachine) : base(agent, stateMachine) { }

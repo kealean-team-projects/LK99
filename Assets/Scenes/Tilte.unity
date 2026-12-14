@@ -204,7 +204,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 70668987}
-        m_TargetAssemblyTypeName: TipScript, Assembly-CSharp
+        m_TargetAssemblyTypeName: TipScript, LK99.UI
         m_MethodName: Click
         m_Mode: 1
         m_Arguments:
@@ -984,7 +984,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 996781466}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
+        m_TargetAssemblyTypeName: SceneManagerScript, LK99.UI
         m_MethodName: GameStart
         m_Mode: 1
         m_Arguments:
@@ -1628,7 +1628,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 156965271}
-        m_TargetAssemblyTypeName: ExitBtn, Assembly-CSharp
+        m_TargetAssemblyTypeName: ExitBtn, LK99.UI
         m_MethodName: PressGuide
         m_Mode: 1
         m_Arguments:
@@ -1898,7 +1898,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 156965271}
-        m_TargetAssemblyTypeName: ExitBtn, Assembly-CSharp
+        m_TargetAssemblyTypeName: ExitBtn, LK99.UI
         m_MethodName: PressExit
         m_Mode: 1
         m_Arguments:
@@ -3188,7 +3188,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 996781466}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
+        m_TargetAssemblyTypeName: SceneManagerScript, LK99.UI
         m_MethodName: Setting
         m_Mode: 1
         m_Arguments:
@@ -3321,7 +3321,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 996781466}
-        m_TargetAssemblyTypeName: SceneManagerScript, Assembly-CSharp
+        m_TargetAssemblyTypeName: SceneManagerScript, LK99.UI
         m_MethodName: ExitGame
         m_Mode: 1
         m_Arguments:
