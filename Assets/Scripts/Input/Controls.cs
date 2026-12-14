@@ -162,7 +162,7 @@ namespace Scripts.Input
                 {
                     ""name"": """",
                     ""id"": ""b5dd045f-6447-4dee-b204-d3d722961623"",
-                    ""path"": ""<Gamepad>/leftStick/x"",
+                    ""path"": ""<XInputController>/leftStick/x"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Gamepad"",
@@ -287,6 +287,17 @@ namespace Scripts.Input
                 },
                 {
                     ""name"": """",
+                    ""id"": ""6363539f-6c13-4620-963c-c5e001185377"",
+                    ""path"": ""<Gamepad>/dpad/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""78d440fc-c02f-4815-96eb-e808bdc418ec"",
                     ""path"": ""<Keyboard>/upArrow"",
                     ""interactions"": """",
@@ -298,11 +309,33 @@ namespace Scripts.Input
                 },
                 {
                     ""name"": """",
+                    ""id"": ""1441cbe8-c1c9-45d2-ae53-b36bf01611ab"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""f26ac692-8128-4b72-8f28-1f4ceaa4884d"",
                     ""path"": ""<Keyboard>/downArrow"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""289a620b-94e7-4243-b233-1c941ba96483"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
                     ""action"": ""Interact"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false

@@ -26,8 +26,9 @@ namespace Players {
 
             _stateMachine.Tick();
             
+            if(_gamepad == null) return; 
             if(Magnet.IsActive)
-                _gamepad.SetMotorSpeeds(2f, 2f);
+                _gamepad.SetMotorSpeeds(.7f, .5f);
             if(!Magnet.IsActive)
                 _gamepad.ResetHaptics();
         }
