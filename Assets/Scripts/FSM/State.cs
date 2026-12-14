@@ -1,10 +1,10 @@
 ﻿namespace FSM {
     public abstract class State {
-        protected StateMachine StateMachine { get; }
-
         protected State(StateMachine stateMachine) {
             StateMachine = stateMachine;
         }
+
+        protected StateMachine StateMachine { get; }
 
         public virtual void Enter() { }
 

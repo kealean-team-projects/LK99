@@ -20,8 +20,8 @@ public sealed class TipScript : MonoBehaviour {
         "Tip: 무려 레몬 한개에는 비타민C가 레몬 한개 만큼 들어있다."
     };
 
-    [FormerlySerializedAs("textmess")]
-    [SerializeField] private TextMeshProUGUI tipText;
+    [FormerlySerializedAs("textmess")] [SerializeField]
+    private TextMeshProUGUI tipText;
 
     public void Click() {
         if (tipText == null) return;

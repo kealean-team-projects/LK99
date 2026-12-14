@@ -12,8 +12,6 @@ public sealed class ExitBtn : MonoBehaviour {
     }
 
     private void SetPanelActive(bool isActive) {
-        if (panel != null) {
-            panel.SetActive(isActive);
-        }
+        if (panel != null) panel.SetActive(isActive);
     }
 }

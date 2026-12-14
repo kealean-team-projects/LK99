@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 public sealed class SceneManagerScript : MonoBehaviour {
-    [FormerlySerializedAs("setting")]
-    [SerializeField] private GameObject settingPanel;
+    [FormerlySerializedAs("setting")] [SerializeField]
+    private GameObject settingPanel;
 
     private ISceneLoader _sceneLoader;
 
@@ -18,9 +18,7 @@ public sealed class SceneManagerScript : MonoBehaviour {
     }
 
     public void Setting() {
-        if (settingPanel != null) {
-            settingPanel.SetActive(true);
-        }
+        if (settingPanel != null) settingPanel.SetActive(true);
     }
 
     public void ExitGame() {

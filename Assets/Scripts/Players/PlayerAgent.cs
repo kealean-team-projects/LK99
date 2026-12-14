@@ -5,20 +5,44 @@ using FSM;
 using Input;
 using Players.States;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 namespace Players {
     public abstract class PlayerAgent : Agent {
         [SerializeField] private float jumpForce;
-        [FormerlySerializedAs("ps")]
-        [SerializeField] private ParticleSystem magnetParticles;
+
+        [FormerlySerializedAs("ps")] [SerializeField]
+        private ParticleSystem magnetParticles;
 
         private IInputReceiver _inputReceiver;
         private StateMachine _stateMachine;
+        private Gamepad _gamepad;
 
         protected IMagnet Magnet { get; private set; }
 
+        protected virtual void Update() {
+            if (_inputReceiver != null) MoveInput = _inputReceiver.MoveDirection;
+
+            _stateMachine.Tick();
+            
+            if(Magnet.IsActive)
+                _gamepad.SetMotorSpeeds(2f, 2f);
+            if(!Magnet.IsActive)
+                _gamepad.ResetHaptics();
+        }
+
+        protected virtual void OnDestroy() {
+            if (_inputReceiver != null) {
+                _inputReceiver.OnJumpPressed -= HandleJumpPressed;
+                _inputReceiver.OnInteractPressed -= HandleInteractPressed;
+            }
+
+            if (Magnet != null) Magnet.OnActiveChanged -= HandleMagnetActiveChanged;
+        }
+
         protected override void AfterAwake() {
+            _gamepad = Gamepad.current;
             _inputReceiver = GetComponentInChildren<IInputReceiver>();
             Magnet = GetComponent<IMagnet>();
 
@@ -41,51 +65,26 @@ namespace Players {
             _stateMachine.Initialize((int)PlayerStateType.Idle);
         }
 
-        protected virtual void Update() {
-            if (_inputReceiver != null) {
-                MoveInput = _inputReceiver.MoveDirection;
-            }
-
-            _stateMachine.Tick();
-        }
-
-        protected virtual void OnDestroy() {
-            if (_inputReceiver != null) {
-                _inputReceiver.OnJumpPressed -= HandleJumpPressed;
-                _inputReceiver.OnInteractPressed -= HandleInteractPressed;
-            }
-
-            if (Magnet != null) {
-                Magnet.OnActiveChanged -= HandleMagnetActiveChanged;
-            }
-        }
-
         private void HandleInteractPressed() {
             Magnet?.ToggleMagnet();
         }
 
         private void HandleJumpPressed() {
-            if (Mover != null && Mover.TryJump(jumpForce)) {
-                AudioServices.Current?.PlaySfx(Sfx.Jump);
-            }
+            if (Mover != null && Mover.TryJump(jumpForce)) AudioServices.Current?.PlaySfx(Sfx.Jump);
         }
 
         private void HandleMagnetActiveChanged(bool isActive) {
             SyncMagnetParticles(isActive);
-            if (isActive) {
-                AudioServices.Current?.PlaySfx(Sfx.Magnet);
-            }
+            if (isActive) AudioServices.Current?.PlaySfx(Sfx.Magnet);
         }
 
         private void SyncMagnetParticles(bool isActive) {
             if (magnetParticles == null) return;
 
-            if (isActive) {
+            if (isActive)
                 magnetParticles.Play();
-            }
-            else {
+            else
                 magnetParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            }
         }
     }
 }

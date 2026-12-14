@@ -3,11 +3,12 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 public sealed class Goal : MonoBehaviour {
-    [FormerlySerializedAs("sceneNum")]
-    [SerializeField] private int nextStageSceneIndex;
+    [FormerlySerializedAs("sceneNum")] [SerializeField]
+    private int nextStageSceneIndex;
+
+    private bool _isTriggered;
 
     private ISceneLoader _sceneLoader;
-    private bool _isTriggered;
 
     private void Awake() {
         _sceneLoader = UnitySceneLoader.Default;

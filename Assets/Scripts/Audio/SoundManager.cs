@@ -3,19 +3,19 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 public sealed class SoundManager : MonoBehaviour, IAudioService {
+    [Header("AudioClip")] [FormerlySerializedAs("BgmClip")] [SerializeField]
+    private AudioClip[] bgmClips;
+
+    [FormerlySerializedAs("SfxClip")] [SerializeField]
+    private AudioClip[] sfxClips;
+
+    [Header("AudioSource")] [FormerlySerializedAs("BgmSourse")] [SerializeField]
+    private AudioSource bgmSource;
+
+    [FormerlySerializedAs("SfxSourse")] [SerializeField]
+    private AudioSource sfxSource;
+
     public static IAudioService Instance { get; private set; }
-
-    [Header("AudioClip")]
-    [FormerlySerializedAs("BgmClip")]
-    [SerializeField] private AudioClip[] bgmClips;
-    [FormerlySerializedAs("SfxClip")]
-    [SerializeField] private AudioClip[] sfxClips;
-
-    [Header("AudioSource")]
-    [FormerlySerializedAs("BgmSourse")]
-    [SerializeField] private AudioSource bgmSource;
-    [FormerlySerializedAs("SfxSourse")]
-    [SerializeField] private AudioSource sfxSource;
 
     private void Awake() {
         if (Instance == null) {
@@ -25,19 +25,13 @@ public sealed class SoundManager : MonoBehaviour, IAudioService {
             return;
         }
 
-        if (!ReferenceEquals(Instance, this)) {
-            Destroy(gameObject);
-        }
+        if (!ReferenceEquals(Instance, this)) Destroy(gameObject);
     }
 
     private void OnDestroy() {
-        if (ReferenceEquals(Instance, this)) {
-            Instance = null;
-        }
+        if (ReferenceEquals(Instance, this)) Instance = null;
 
-        if (ReferenceEquals(AudioServices.Current, this)) {
-            AudioServices.Current = null;
-        }
+        if (ReferenceEquals(AudioServices.Current, this)) AudioServices.Current = null;
     }
 
     public void PlayBgm(Bgm bgmType) {

@@ -4,16 +4,14 @@ namespace FSM {
     public sealed class StateMachine {
         private readonly State[] _states;
 
-        public State CurrentState { get; private set; }
-
         public StateMachine(int stateCapacity) {
             _states = new State[stateCapacity];
         }
 
+        public State CurrentState { get; private set; }
+
         public void AddState(int stateId, State state) {
-            if ((uint)stateId >= (uint)_states.Length) {
-                throw new ArgumentOutOfRangeException(nameof(stateId));
-            }
+            if ((uint)stateId >= (uint)_states.Length) throw new ArgumentOutOfRangeException(nameof(stateId));
 
             _states[stateId] = state;
         }

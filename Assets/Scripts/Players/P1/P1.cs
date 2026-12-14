@@ -9,9 +9,8 @@ namespace Players.P1 {
         protected override void Update() {
             base.Update();
 
-            if (settings != null && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) {
+            if (settings != null && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 settings.SetActive(!settings.activeSelf);
-            }
         }
 
         private void OnCollisionEnter2D(Collision2D other) {

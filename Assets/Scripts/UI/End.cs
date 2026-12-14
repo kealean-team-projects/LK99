@@ -3,12 +3,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 public sealed class End : MonoBehaviour {
-    [FormerlySerializedAs("Text")]
-    [SerializeField] private GameObject promptText;
+    [FormerlySerializedAs("Text")] [SerializeField]
+    private GameObject promptText;
+
     [SerializeField] private float delaySeconds = 2f;
+    private bool _canQuit;
 
     private float _remainingDelay;
-    private bool _canQuit;
 
     private void Awake() {
         _remainingDelay = delaySeconds;
@@ -20,15 +21,11 @@ public sealed class End : MonoBehaviour {
             if (_remainingDelay > 0f) return;
 
             _canQuit = true;
-            if (promptText != null) {
-                promptText.SetActive(true);
-            }
+            if (promptText != null) promptText.SetActive(true);
 
             return;
         }
 
-        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) {
-            Application.Quit();
-        }
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) Application.Quit();
     }
 }

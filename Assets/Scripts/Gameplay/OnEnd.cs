@@ -3,9 +3,9 @@ using UnityEngine;
 
 public sealed class OnEnd : MonoBehaviour {
     [SerializeField] private int endingSceneIndex = UnitySceneLoader.EndingSceneIndex;
+    private bool _isTriggered;
 
     private ISceneLoader _sceneLoader;
-    private bool _isTriggered;
 
     private void Awake() {
         _sceneLoader = UnitySceneLoader.Default;

@@ -9,25 +9,12 @@ namespace Akjange {
         [SerializeField] private LayerMask whatIsPlayer;
 
         private readonly Collider2D[] _hitBuffer = new Collider2D[1];
-        private ContactFilter2D _targetFilter;
-        private Transform _rootTransform;
         private bool _canActivate = true;
-        private bool _isActive;
+        private Transform _rootTransform;
+        private ContactFilter2D _targetFilter;
 
         protected abstract float ForceStrength { get; }
         protected abstract float DirectionSign { get; }
-
-        public bool CanActivate {
-            get => _canActivate;
-            set {
-                if (_canActivate == value) return;
-                _canActivate = value;
-                SyncEnabledState();
-            }
-        }
-
-        public bool IsActive => _isActive;
-        public event Action<bool> OnActiveChanged;
 
         private void Awake() {
             _rootTransform = transform.root;
@@ -46,14 +33,26 @@ namespace Akjange {
             var sqrDist = offset.sqrMagnitude;
             if (sqrDist <= MinSqrDistance) return;
 
-            // (offset / dist) * (strength / dist) == offset * (strength / sqrDist), avoiding 2 sqrts.
             targetRb.AddForce(offset * (DirectionSign * ForceStrength / sqrDist));
         }
 
+        public bool CanActivate {
+            get => _canActivate;
+            set {
+                if (_canActivate == value) return;
+                _canActivate = value;
+                SyncEnabledState();
+            }
+        }
+
+        public bool IsActive { get; private set; }
+
+        public event Action<bool> OnActiveChanged;
+
         public void ToggleMagnet() {
-            _isActive = !_isActive;
+            IsActive = !IsActive;
             SyncEnabledState();
-            OnActiveChanged?.Invoke(_isActive);
+            OnActiveChanged?.Invoke(IsActive);
         }
 
         private void ConfigureTargetFilter() {
@@ -64,7 +63,7 @@ namespace Akjange {
         }
 
         private void SyncEnabledState() {
-            enabled = _isActive && _canActivate;
+            enabled = IsActive && _canActivate;
         }
 
 #if UNITY_EDITOR

@@ -9,9 +9,7 @@ namespace Players.States {
         public PlayerWalkState(Agent agent, StateMachine stateMachine) : base(agent, stateMachine) { }
 
         public override void Tick() {
-            if (Mathf.Abs(Agent.MoveInput) <= MoveEpsilon) {
-                StateMachine.ChangeState((int)PlayerStateType.Idle);
-            }
+            if (Mathf.Abs(Agent.MoveInput) <= MoveEpsilon) StateMachine.ChangeState((int)PlayerStateType.Idle);
         }
     }
 }

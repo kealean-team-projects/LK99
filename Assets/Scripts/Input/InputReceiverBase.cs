@@ -7,10 +7,6 @@ namespace Input {
     public abstract class InputReceiverBase : MonoBehaviour, IInputReceiver {
         private Controls _controls;
 
-        public float MoveDirection { get; private set; }
-        public event Action OnJumpPressed;
-        public event Action OnInteractPressed;
-
         private void Awake() {
             _controls = new Controls();
             BindActions(_controls);
@@ -23,6 +19,10 @@ namespace Input {
             _controls = null;
         }
 
+        public float MoveDirection { get; private set; }
+        public event Action OnJumpPressed;
+        public event Action OnInteractPressed;
+
         protected abstract void BindActions(Controls controls);
         protected abstract void UnbindActions(Controls controls);
 
@@ -31,15 +31,11 @@ namespace Input {
         }
 
         public void OnInteract(InputAction.CallbackContext context) {
-            if (context.performed) {
-                OnInteractPressed?.Invoke();
-            }
+            if (context.performed) OnInteractPressed?.Invoke();
         }
 
         public void OnJump(InputAction.CallbackContext context) {
-            if (context.performed) {
-                OnJumpPressed?.Invoke();
-            }
+            if (context.performed) OnJumpPressed?.Invoke();
         }
     }
 }
